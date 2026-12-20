@@ -41,10 +41,12 @@ body.render #app { inset:0; } body.render #stage { width:1920px; height:1080px; 
 @media (prefers-reduced-motion:reduce) { .pl-key:active { transform:none; } }
 
 /* artist link, top right: painted-sign lettering — two-tone faces, hard block shade, brass keyline */
-#credit { position:fixed; top:12px; right:16px; z-index:5; display:flex; gap:1px; padding:5px 9px 7px; text-decoration:none; background:#070b1fcc; border:1px solid var(--brass); border-radius:4px; box-shadow:0 0 0 2px #070b1f, 0 0 0 3px #e4572e88; transition:transform .15s; }
-#credit span { font:900 19px/1 "Rockwell", "Rockwell Extra Bold", "Roboto Slab", Georgia, serif; letter-spacing:.02em; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-stroke:.6px #111; filter:drop-shadow(1.5px 1.5px 0 var(--brass)) drop-shadow(1px 1px 0 #7a5a12); background-image:linear-gradient(var(--a) 0 52%, var(--b) 52% 100%); --a:var(--ice); --b:var(--ember); }
-#credit span:nth-child(3n+2) { --a:#f4f1ea; --b:#3aa0ff; } #credit span:nth-child(3n) { --a:var(--ember); --b:#3ddc84; }
-#credit .sp { width:7px; }
+#credit { position:fixed; top:12px; right:16px; z-index:5; display:flex; gap:1px; text-decoration:none; transition:transform .15s; }
+#credit span { font:900 24px/1 "Rockwell", "Rockwell Extra Bold", "Roboto Slab", Georgia, serif; letter-spacing:.01em; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-stroke:.7px #111;
+  /* poster palette: blue or red upper face with a pink glint, green lower face, cream block shade with lime stripes */
+  background-image:linear-gradient(var(--top) 0 44%, #f2789f 44% 52%, var(--top) 52% 60%, #1f8f4e 60% 100%);
+  filter:drop-shadow(1px 1px 0 #f4f0e2) drop-shadow(1px 1px 0 #f4f0e2) drop-shadow(1px 1px 0 #e3f23a) drop-shadow(.6px .6px 0 #111); --top:#2f78c4; }
+#credit span:nth-child(even) { --top:#d8262b; }
 #credit:hover { transform:scale(1.06); } #credit:focus-visible { outline:2px solid var(--ice); outline-offset:3px; }
 body.render #credit { display:none; }
 @media (max-width:760px) { #credit span { font-size:14px; } #credit { top:8px; right:8px; } }
