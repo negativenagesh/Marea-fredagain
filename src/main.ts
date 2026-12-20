@@ -19,7 +19,8 @@ async function boot(): Promise<SceneHandle> {
   const app = new Application();
   await app.init({
     width: 1920, height: 1080, background: '#070b1f', antialias: true,
-    autoStart: false, preserveDrawingBuffer: RENDER, resolution: 1,
+    autoStart: false, preserveDrawingBuffer: RENDER,
+    resolution: RENDER ? 1 : Math.min(window.devicePixelRatio || 1, 2), autoDensity: !RENDER,
   });
   const canvas = app.canvas as HTMLCanvasElement;
   canvas.id = 'stage';
@@ -30,6 +31,23 @@ async function boot(): Promise<SceneHandle> {
   const draw = (t: number) => { scene.advanceTo(t); app.render(); };
 
   if (!RENDER) {
+    // Fill the whole window: the 16:9 frame is fitted inside (never cropped) and centred; the
+    // extra space shows more of the painted world, which extends well past the frame.
+    const host = document.getElementById('app')!;
+    const fitStage = () => {
+      const W = host.clientWidth, H = host.clientHeight;
+      app.renderer.resize(W, H);
+      const k = Math.min(W / 1920, H / 1080), ox = (W - 1920 * k) / 2, oy = (H - 1080 * k) / 2;
+      app.stage.scale.set(k);
+      app.stage.position.set(ox, oy);
+      // screen-space overlays (vignette, grain) stretch to the whole canvas, not just the frame
+      for (const o of scene.screen.children) {
+        o.position.set(-ox / k, -oy / k);
+        o.scale.set(W / k / 1920, H / k / 1080);
+      }
+    };
+    new ResizeObserver(fitStage).observe(host);
+    fitStage();
     const audio = document.getElementById('audio') as HTMLAudioElement;
     initPlayer(audio, beatmap as Beatmap);
     const loop = () => { draw(audio.currentTime); requestAnimationFrame(loop); };
