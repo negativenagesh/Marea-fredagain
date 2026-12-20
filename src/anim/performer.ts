@@ -12,7 +12,7 @@ import { LAYOUT } from '../../contracts/rig-spec';
 import { buildRig, resetPose, type Rig } from '../core/assets';
 import { hash01 } from '../core/rng';
 import { djDef, type DJDef, type V2 } from '../rig/defs';
-import { D, apply, armRotations, lerpAngle, rotOf, scaleOf, solveArm, worldOf, wristForTip, type ArmInfo } from '../rig/ik';
+import { D, apply, armRotations, axisScale, lerpAngle, rot, rotOf, scaleOf, solveArmN, worldOf, wrapPi, wristForTip, type ArmInfo, type ArmOpts } from '../rig/ik';
 import type { Booth } from './booth';
 import { ANCHOR, FLOAT, UP_WRIST, POINT_WRIST, CLAP_TIP, buildSegments, gestureAmount, type Art, type Segment, type Side } from './hands';
 import { bump, clamp, easeInCubic, easeInOutCubic, easeOutCubic, envelope, lastIndexAtOrBefore, smooth } from './util';
@@ -76,6 +76,24 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
     };
   }
 
+  // anatomical arm constraint: on-gear upper-arm range (world angles, elbow below the
+  // shoulder and a little outward), forearm foreshortening toward the camera instead of
+  // a sideways chicken-wing; raised arms reach forward-up (uniform foreshortening).
+  const LIM: Record<Side, { lo: number; hi: number }> = { L: { lo: 84 * D, hi: 114 * D }, R: { lo: 66 * D, hi: 96 * D } };
+  const exclW: Record<Side, number> = { L: 0, R: 0 };
+  const sstep = (x: number) => { const k = clamp(x); return k * k * (3 - 2 * k); };
+  const optsFor = (side: Side, wx: number, wy: number): ArmOpts => {
+    const arm = arms[side];
+    const L = (arm.l1 + arm.l2) * arm.s;
+    const raw = Math.hypot(wx - arm.sh[0], wy - arm.sh[1]);
+    const free = 1 - exclW[side];
+    const up = sstep((arm.sh[1] + 40 - wy) / 180) * free;
+    const g = clamp(raw / (0.96 * L), 0.5, 1);
+    const gear = sstep((wy - arm.sh[1] - 90) / 170) * free;
+    return { gear, lo: LIM[side].lo, hi: LIM[side].hi, fPref: 0.76, fMin: 0.55, u: 1 + (g - 1) * up };
+  };
+  const solveN = (side: Side, wx: number, wy: number) => solveArmN(arms[side], wx, wy, optsFor(side, wx, wy));
+
   // ---------------------------------------------------------------- schedule
   const events: DJEvent[] = data.choreo.dj;
   const segs = buildSegments(events, bm, (t) => booth.part(t)?.position ?? [960, 850]);
@@ -120,14 +138,20 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
 
   // ---------------------------------------------------------------- state (springs, smoothers)
   const SCARF = ['scarf_1', 'scarf_2', 'scarf_3', 'scarf_4', 'scarf_5'].filter((b) => B[b]);
+  // scarf tail, simulated as WORLD angles (stage deg, 90 = down, 180 = screen-left).
+  // DRAPE: the calm shape lying over the chest / left shoulder (also the gravity floor);
+  // the tip stays above the booth edge and every angle stays far from the face direction.
+  const DRAPE = [114, 128, 141, 152, 160].slice(0, SCARF.length);
+  const MAXA = [158, 176, 194, 204, 210];
+  const drapeRad = () => DRAPE.map((a) => a * D);
   const st = {
     nod: { deg: 4, y: 6, roll: 2, sh: 3, sway: 2.5, root: 2 },
-    ang: SCARF.map(() => 0), vel: SCARF.map(() => 0),
+    ang: drapeRad(), vel: SCARF.map(() => 0),
     hair: 0, hairV: 0, prevNeck: null as V2 | null, prevNeckV: [0, 0] as V2, prevKick: 0, face: 'down' as Face,
   };
   function resetState() {
     Object.assign(st.nod, NOD[1]);
-    st.ang = SCARF.map(() => 0); st.vel = SCARF.map(() => 0);
+    st.ang = drapeRad(); st.vel = SCARF.map(() => 0);
     st.hair = 0; st.hairV = 0; st.prevNeck = null; st.prevNeckV = [0, 0]; st.prevKick = 0; st.face = 'down';
   }
   resetState();
@@ -148,7 +172,7 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
   function resolve(side: Side, ep: Endpoint): Resolved {
     const arm = arms[side];
     if (ep.mode === 'wrist') {
-      const sol = solveArm(arm, ep.p[0], ep.p[1]);
+      const sol = solveN(side, ep.p[0], ep.p[1]);
       return { wrist: ep.p, deg: clampToFore(ep.deg ?? autoDeg(side, sol.a2), sol.a2), art: ep.art };
     }
     const v = tipVec(side, ep.art);
@@ -156,7 +180,7 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
     let w: V2 = ep.p;
     for (let i = 0; i < 3; i++) {
       w = wristForTip(arm, ep.p, v, deg * D);
-      const sol = solveArm(arm, w[0], w[1]);
+      const sol = solveN(side, w[0], w[1]);
       deg = ep.deg !== undefined ? clampToFore(ep.deg, sol.a2) : autoDeg(side, sol.a2);
     }
     w = wristForTip(arm, ep.p, v, deg * D);
@@ -225,7 +249,7 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
     const r0 = Math.hypot(a.wrist[0] - sh[0], a.wrist[1] - sh[1]), r1 = Math.hypot(b.wrist[0] - sh[0], b.wrist[1] - sh[1]);
     const ang = a0 + (a1 - a0) * e;
     const base = r0 + (r1 - r0) * e;
-    const r = base + (0.96 * maxD - base) * Math.max(0, 1 - Math.pow(2 * e - 1, 2)) * 0.9;
+    const r = base + (0.86 * maxD - base) * Math.max(0, 1 - Math.pow(2 * e - 1, 2)) * 0.8;
     return {
       wrist: [sh[0] + Math.cos(ang) * r, sh[1] + Math.sin(ang) * r],
       deg: lerpAngle(a.deg * D, b.deg * D, e) / D,
@@ -383,15 +407,35 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
     // hands
     const nodY = 5 * nc;
     for (const side of ['L', 'R'] as Side[]) {
+      const { seg: cur } = segAt(side, t);
+      exclW[side] = gestureAmount(cur, t, ['headphoneToEar']);
       const { r, wantTip } = handPose(side, t, bp, nodY);
       const arm = arms[side];
-      const sol = solveArm(arm, r.wrist[0], r.wrist[1]);
+      // shoulder raise / shrug toward far targets and on raised arms
+      const L = (arm.l1 + arm.l2) * arm.s;
+      const raw = Math.hypot(r.wrist[0] - arm.sh[0], r.wrist[1] - arm.sh[1]);
+      const far = sstep((raw / L - 0.8) / 0.16);
+      const upW = sstep((arm.sh[1] + 40 - r.wrist[1]) / 180) * (1 - exclW[side]);
+      const sd: V2 = [Math.sign(r.wrist[0] - arm.sh[0]) * 6 * far, -(8 * far + 14 * upW)];
+      const ua = B[`upperArm_${side}`];
+      const ld = rot(sd, -arm.parentRot);
+      ua.position.set(ua.position.x + ld[0] / arm.s, ua.position.y + ld[1] / arm.s);
+      arm.sh = [arm.sh[0] + sd[0], arm.sh[1] + sd[1]];
+      const sol = solveN(side, r.wrist[0], r.wrist[1]);
       const deg = clampToFore(r.deg, sol.a2);
       const rots = armRotations(arm, sol, deg * D);
-      B[`upperArm_${side}`].rotation = rots.upper;
-      B[`forearm_${side}`].rotation = rots.fore;
+      ua.rotation = rots.upper;
+      const fb = B[`forearm_${side}`];
+      fb.rotation = rots.fore;
       const hb = B[`hand_${side}`];
       hb.rotation = rots.hand;
+      // projected (foreshortened) bone lengths: scale the art along the bone, move the child joint
+      const fr = rig.rest[`forearm_${side}`], hr = rig.rest[`hand_${side}`];
+      fb.position.set(fr.x * sol.u, fr.y * sol.u);
+      hb.position.set(hr.x * sol.u * sol.f, hr.y * sol.u * sol.f);
+      const us = spriteOf(`upperArm_${side}`), fs = spriteOf(`forearm_${side}`);
+      if (us) axisScale(us, arm.rU, sol.u);
+      if (fs) axisScale(fs, arm.rF, sol.u * sol.f);
       const hs = spriteOf(`hand_${side}`);
       const at = handArt[side][r.art];
       if (hs && hs.texture !== at.tex) { hs.texture = at.tex; hs.pivot.set(at.pivot[0], at.pivot[1]); }
@@ -420,22 +464,31 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
     const gust = sec.kind === 'drop' && t - sec.start < 4 * spb && t >= sec.start ? 1.6 : 1;
     const wind = ctx.wind * gust;
     const energy = ctx.energy;
-    const K = 70, C = 9;
-    let sum = 0;
+    const lift = clamp(wind, 0, 1.6);
+    const fq = 1.3 + 1.4 * energy;
+    let W = B.scarf_0 ? rotOf(worldOf(B.scarf_0, rig.root)) : 0; // world rotation of the parent
     for (let i = 0; i < SCARF.length; i++) {
-      const rest = def.parts[SCARF[i]].restAngle ?? 150;
-      const bias = 0.12 * wind * (186 - rest) * D;
-      const flutter = (2.5 + 6 * energy) * wind * D * Math.sin(2 * Math.PI * (1.4 + 1.6 * energy) * t - i * 0.9) * (0.5 + 0.18 * i);
-      const target = bias + flutter;
-      // parent (neck) acceleration swings the chain: horizontal accel pushes the tail the other way
-      const torque = (-acc[0] * Math.sin(rest * D) + acc[1] * Math.cos(rest * D)) * 0.00004 * (1 + i * 0.3);
-      st.vel[i] += (-K * (st.ang[i] - target) - C * st.vel[i] + torque * 60) * dt;
-      if (kickEdge) st.vel[i] += (i % 2 ? -1 : 1) * 0.6 * kickEdge * (0.6 + 0.2 * i);
-      st.ang[i] += st.vel[i] * dt;
-      st.ang[i] = clamp(st.ang[i], -30 * D, 30 * D);
-      const nsum = clamp(sum + st.ang[i], -70 * D, 70 * D);
-      st.ang[i] = nsum - sum; sum = nsum;
-      B[SCARF[i]].rotation = st.ang[i];
+      const rest = (def.parts[SCARF[i]].restAngle ?? 150) * D;
+      // wind lifts the tail toward screen-left (more toward the tip); travelling flutter wave
+      const amp = (2 + 3.4 * i) * (0.45 + 0.8 * energy) * (0.4 + 0.6 * lift) * gust;
+      const wave = Math.sin(2 * Math.PI * fq * t - 0.85 * i) + 0.35 * Math.sin(2 * Math.PI * 2.3 * fq * t - 1.7 * i + 0.6);
+      const target = (DRAPE[i] + lift * (4 + 4 * i)) * D + amp * D * wave;
+      const K = 40 - 5 * i, C = 7 - 0.7 * i;
+      const th = st.ang[i];
+      // neck acceleration swings the chain (the tail resists horizontal moves); lag via lower stiffness down the chain
+      const torque = (-acc[0] * Math.sin(th) + acc[1] * Math.cos(th)) * 0.0024 * (1 + i * 0.35);
+      st.vel[i] += (K * wrapPi(target - th) - C * st.vel[i] + torque) * dt;
+      if (kickEdge) st.vel[i] += kickEdge * (0.9 + 0.45 * i) * (gust > 1 ? 1.6 : 1);
+      let a = th + st.vel[i] * dt;
+      const lo = DRAPE[i] * D - 4 * D, hi = MAXA[i] * D;
+      if (a < lo) { a = lo; if (st.vel[i] < 0) st.vel[i] *= -0.3; }
+      if (a > hi) { a = hi; if (st.vel[i] > 0) st.vel[i] *= -0.3; }
+      // joint limit of the art (+/-30 deg per joint)
+      let r = wrapPi(a - rest - W);
+      r = clamp(r, -30 * D, 30 * D);
+      W += r;
+      st.ang[i] = W + rest;
+      B[SCARF[i]].rotation = r;
     }
     // hair lags the head roll
     const hairT = -B.head.rotation * 0.35 + 0.02 * wind * Math.sin(t * 9);
