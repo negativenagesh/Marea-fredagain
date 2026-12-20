@@ -2,7 +2,7 @@
  * Plays the official upload through the YouTube IFrame API and exposes a small
  * HTMLMediaElement-like surface (currentTime, paused, play/pause, volume, muted,
  * 'play'/'pause' events) so the player and the scene can use it as their clock.
- * The embed stays visible (YouTube requires a visible player of at least 200x200).
+ * The embed is shown as a small cover tile (the iframe is 200x200, scaled down with CSS).
  */
 export const YT_VIDEO_ID = 'l4UkYBr1NnA'; // Fred again.. feat. The Blessed Madonna - Marea (Official Audio)
 

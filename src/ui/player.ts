@@ -38,7 +38,7 @@ export function initPlayer(audio: MediaLike, bm: Beatmap) {
     if (noTrack) { file.click(); return; }
     if (audio.paused) audio.play().catch((e) => {
       if (e?.name === 'NotSupportedError' && el) { noTrack = true; file.click(); }
-      else if (e?.name === 'NotAllowedError' && !el) setHint('Tap the YouTube player to start');
+      else if (e?.name === 'NotAllowedError' && !el) setHint('Tap the cover in the corner to start');
     }); else audio.pause();
   };
   const seek = (t: number) => { audio.currentTime = Math.min(D - 0.05, Math.max(0, t)); paint(); };
@@ -56,6 +56,7 @@ export function initPlayer(audio: MediaLike, bm: Beatmap) {
     bar.setAttribute('aria-valuenow', String(Math.round(t)));
     sec.textContent = (bm.sections[sectionAt(t)]?.name ?? '').replace(/(\d+)$/, ' $1') || 'ready';
     root.classList.toggle('playing', !audio.paused);
+    document.body.classList.toggle('playing', !audio.paused);
     requestAnimationFrame(paint);
   }
   requestAnimationFrame(paint);
