@@ -5,6 +5,7 @@ import { createScene } from './scene/scene';
 import { initPlayer } from './ui/player';
 import { logVisit } from './ui/visit';
 import { YouTubeMedia, hasLocalTrack } from './ui/youtube';
+import { CaptureMedia, exposeCapture } from './ui/capture';
 import beatmap from '../data/beatmap.json';
 import choreo from '../data/choreo.json';
 
@@ -16,6 +17,7 @@ import choreo from '../data/choreo.json';
  */
 const params = new URLSearchParams(location.search);
 const RENDER = params.has('render');
+let logVisitDisabled = false;
 
 async function boot(): Promise<SceneHandle> {
   const app = new Application();
@@ -70,11 +72,14 @@ async function boot(): Promise<SceneHandle> {
     fitStage();
     // local dev with the track file uses <audio>; everywhere else the official YouTube upload
     const el = document.getElementById('audio') as HTMLAudioElement;
-    const useLocal = !params.has('yt') && await hasLocalTrack();
-    if (!useLocal) { el.removeAttribute('src'); el.load(); document.body.classList.add('yt'); }
-    const audio = useLocal ? el : new YouTubeMedia(document.getElementById('yt-player')!);
+    // ?capture: silent stand-in clock stepped by tools/promo/capture.mjs (no YouTube, no audio)
+    const capture = params.has('capture') ? new CaptureMedia() : null;
+    const useLocal = !capture && !params.has('yt') && await hasLocalTrack();
+    if (!useLocal) { el.removeAttribute('src'); el.load(); if (!capture) document.body.classList.add('yt'); }
+    const audio = capture ?? (useLocal ? el : new YouTubeMedia(document.getElementById('yt-player')!));
+    if (capture) { exposeCapture(capture); logVisitDisabled = true; }
     initPlayer(audio, beatmap as Beatmap);
-    logVisit();
+    if (!logVisitDisabled) logVisit();
     const loop = () => { draw(audio.currentTime); requestAnimationFrame(loop); };
     const t0 = params.get('t');
     if (t0 !== null) audio.currentTime = Number(t0);
