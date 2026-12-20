@@ -93,6 +93,8 @@ body.render #credit { display:none; }
 #yt-mini { display:none; position:fixed; left:10px; bottom:calc(var(--bar-h) + env(safe-area-inset-bottom) + 10px); z-index:4; width:64px; height:64px; overflow:hidden; border:2px solid var(--brass); border-radius:6px; box-shadow:0 6px 18px #000c; background:#000; }
 /* the 16:9 video sits in the middle of the 200x200 player; its square cover is x,y 44..156 — crop to that */
 #yt-mini iframe { display:block; width:200px; height:200px; border:0; transform:translate(-25.1px, -25.1px) scale(.571); transform-origin:0 0; }
-#yt-mini small { display:none; }
+#yt-mini { position:fixed; }
+#yt-link { position:absolute; inset:0; z-index:1; cursor:pointer; }
+#yt-link:focus-visible { outline:2px solid var(--ice); outline-offset:-2px; }
 body.yt #yt-mini { display:block; } body.render #yt-mini { display:none; }
 body.yt.playing #yt-mini { box-shadow:0 6px 18px #000c, 0 0 0 3px #3ddc8455; }
