@@ -38,7 +38,7 @@ export function initPlayer(audio: MediaLike, bm: Beatmap) {
     if (noTrack) { file.click(); return; }
     if (audio.paused) audio.play().catch((e) => {
       if (e?.name === 'NotSupportedError' && el) { noTrack = true; file.click(); }
-      else if (e?.name === 'NotAllowedError' && !el) setHint('Tap the cover in the corner to start');
+      else if (e?.name === 'NotAllowedError' && !el) setHint('Press play again to start');
     }); else audio.pause();
   };
   const seek = (t: number) => { audio.currentTime = Math.min(D - 0.05, Math.max(0, t)); paint(); };
@@ -62,6 +62,8 @@ export function initPlayer(audio: MediaLike, bm: Beatmap) {
   requestAnimationFrame(paint);
 
   $('pl-play').onclick = toggle;
+  // the cover tile links to YouTube; stop here so the song does not play twice
+  document.getElementById('yt-link')?.addEventListener('click', () => { if (!audio.paused) audio.pause(); });
   $('pl-prev').onclick = () => jump(-1);
   $('pl-next').onclick = () => jump(1);
   $('pl-mute').onclick = () => { audio.muted = !audio.muted; if (!audio.muted && audio.volume === 0) setVol(0.6); root.classList.toggle('muted', audio.muted); };
