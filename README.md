@@ -1,4 +1,4 @@
-# Starline Sleeper
+# Marea by Fredagain
 
 **Live:** [mareafredagain.vercel.app](https://mareafredagain.vercel.app)
 
