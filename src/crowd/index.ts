@@ -55,6 +55,8 @@ interface Person {
   arriveB: number;
   /** phone sprites held in a hand (kept below the top of the wide frame) */
   phones: Partial<Record<Side, Sprite>>;
+  /** edge extra standing outside the frame on this side */
+  edge?: Side;
 }
 
 // close-up framing: hands of people beside the DJ stay out of this stage-space box,
@@ -96,6 +98,18 @@ function keepClear(per: Person) {
       const pen = () => PHONE_TOP - top();
       relax(ua, pen, 40);
       relax(fa, pen, 40);
+    }
+    if (per.edge) {
+      const out = per.edge === 'L' ? -1 : 1;
+      const pen = () => {
+        const w = applyM(worldOf(hb, rig.root), 0, 0);
+        const e = applyM(worldOf(fa, rig.root), 0, 0);
+        const tip = [w[0] + (w[0] - e[0]) * 0.6, w[1]];
+        return Math.max(-out * (w[0] - (out < 0 ? -12 : 1932)), -out * (tip[0] - (out < 0 ? -12 : 1932)));
+      };
+      relax(ua, pen, 60);
+      relax(fa, pen, 60);
+      continue;
     }
     // only people standing beside the DJ (shoulder outside the box) are pushed out of it
     const sh = applyM(worldOf(ua, rig.root), 0, 0);
@@ -342,7 +356,23 @@ export function createCrowd(): SceneModule {
       const climbs = cues.map((c, i) => (c.state === 'climbIn' ? i : -1)).filter((i) => i >= 0);
 
       const ordered = DRAW_ORDER.map((id) => PERSONAS.find((q) => q.id === id)!).filter(Boolean);
-      for (const p of ordered) {
+      // edge extras: mirrored re-uses of prop-free rigs, standing just outside the 1920 frame
+      // (only seen when the live view is wider/taller than 16:9). Fresh seeds/phases so they
+      // never move in sync with their source.
+      const edgeOf = (id: string, k: number, x: number, y: number, side: Side) => {
+        const base = PERSONAS.find((q) => q.id === id)!;
+        const seed = 9001 + k * 4271;
+        const h = (n: number) => hash01(n, seed);
+        const p: Persona = { ...base, seed, phase: h(1) * 0.3 + (k % 2) * 0.5, delay: 0.1 + h(2) * 0.4, amp: 0.8 + h(3) * 0.4,
+          group: 0, climbOrder: 0, prop: undefined, propArm: undefined, neighbour: side === 'L' ? 1 : -1, twoHands: false };
+        return { p, edge: { x, y, side } };
+      };
+      const specs: { p: Persona; edge?: { x: number; y: number; side: Side } }[] = [
+        ...ordered.map((p) => ({ p })),
+        edgeOf('crowd10', 0, -150, 830, 'L'), edgeOf('crowd07', 1, -40, 860, 'L'),
+        edgeOf('crowd04', 2, 1960, 860, 'R'), edgeOf('crowd02', 3, 2070, 830, 'R'),
+      ];
+      for (const { p, edge } of specs) {
         const rig = buildRig(lib, p.id);
         if (!rig) continue;
         const def = lib.manifest.characters[p.id] as unknown as CrowdDef;
@@ -382,6 +412,20 @@ export function createCrowd(): SceneModule {
           p, rig, def, kit: makeKit(def, p), depth: scale * 2, lift,
           home: [def.rootPosition[0], def.rootPosition[1]], faces, arriveB, phones,
         };
+        if (edge) {
+          const k = scale * 1.05;
+          rig.root.scale.set(-k, k);
+          // keep the whole body (rest pose + sway margin) outside the frame
+          const lb = rig.root.getLocalBounds();
+          const minX = -k * lb.maxX, maxX = -k * lb.minX;
+          const x = edge.side === 'L' ? Math.min(edge.x, -28 - maxX) : Math.max(edge.x, 1948 - minX);
+          per.home = [x, edge.y];
+          per.lift = 0;
+          per.edge = edge.side;
+          people.push(per);
+          layers.crowdBack.addChildAt(rig.root, 0);
+          continue;
+        }
         people.push(per);
         (def.layer === 'crowdFront' ? layers.crowdFront : layers.crowdBack).addChild(rig.root);
       }
