@@ -13,7 +13,23 @@ export function initPlayer(audio: HTMLAudioElement, bm: Beatmap) {
   bar.setAttribute('aria-valuemax', String(Math.round(D)));
   const viz = createVisualizer(audio, bm, $<HTMLCanvasElement>('pl-wave'), $<HTMLCanvasElement>('pl-spec'));
 
-  const toggle = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
+  // first-visit hint on the play key; if the track is not on the server, play asks for a local copy
+  const hint = $('pl-hint'), playBtn = $('pl-play'), file = $<HTMLInputElement>('pl-file');
+  playBtn.classList.add('attn');
+  let noTrack = false;
+  const setHint = (txt: string | null) => { if (txt) { hint.textContent = txt; hint.classList.remove('hide'); } else hint.classList.add('hide'); };
+  audio.addEventListener('error', () => { if (!audio.src.startsWith('blob:')) { noTrack = true; setHint('Press play and pick your copy of the track'); } });
+  audio.addEventListener('play', () => { setHint(null); playBtn.classList.remove('attn'); });
+  file.onchange = () => {
+    const f = file.files?.[0]; if (!f) return;
+    const t = audio.currentTime;
+    audio.src = URL.createObjectURL(f); noTrack = false;
+    audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; audio.play().catch(() => {}); }, { once: true });
+  };
+  const toggle = () => {
+    if (noTrack) { file.click(); return; }
+    if (audio.paused) audio.play().catch((e) => { if (e?.name === 'NotSupportedError') { noTrack = true; file.click(); } }); else audio.pause();
+  };
   const seek = (t: number) => { audio.currentTime = Math.min(D - 0.05, Math.max(0, t)); paint(); };
   const sectionAt = (t: number) => bm.sections.findIndex((s) => t >= s.start && t < s.end);
   const jump = (dir: number) => {
@@ -36,25 +52,16 @@ export function initPlayer(audio: HTMLAudioElement, bm: Beatmap) {
   $('pl-play').onclick = toggle;
   $('pl-prev').onclick = () => jump(-1);
   $('pl-next').onclick = () => jump(1);
-  $('pl-mute').onclick = () => { audio.muted = !audio.muted; root.classList.toggle('muted', audio.muted); };
+  $('pl-mute').onclick = () => { audio.muted = !audio.muted; if (!audio.muted && audio.volume === 0) setVol(0.6); root.classList.toggle('muted', audio.muted); };
   $('pl-full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
-  // rotary volume: drag up/down, wheel, or arrow keys; pointer sweeps -135..+135 degrees
+  const volIn = vol as HTMLInputElement;
   const setVol = (v: number) => {
     v = Math.min(1, Math.max(0, v));
-    audio.volume = v; audio.muted = false; root.classList.remove('muted');
-    (vol.firstElementChild as HTMLElement).style.transform = `rotate(${-135 + 270 * v}deg)`;
-    vol.setAttribute('aria-valuenow', String(Math.round(v * 100)));
+    audio.volume = v; audio.muted = v === 0; root.classList.toggle('muted', audio.muted);
+    volIn.value = String(v); volIn.style.setProperty('--v', `${v * 100}%`);
   };
   setVol(0.9);
-  let dragY = 0, dragV = 0;
-  vol.onpointerdown = (e) => { vol.setPointerCapture(e.pointerId); dragY = e.clientY; dragV = audio.volume; };
-  vol.onpointermove = (e) => { if (vol.hasPointerCapture(e.pointerId)) setVol(dragV + (dragY - e.clientY) / 120); };
-  vol.onpointerup = vol.onpointercancel = (e) => vol.releasePointerCapture(e.pointerId);
-  vol.onwheel = (e) => { e.preventDefault(); setVol(audio.volume - Math.sign(e.deltaY) * 0.05); };
-  vol.onkeydown = (e) => {
-    if (e.code === 'ArrowUp' || e.code === 'ArrowRight') { e.stopPropagation(); setVol(audio.volume + 0.05); }
-    if (e.code === 'ArrowDown' || e.code === 'ArrowLeft') { e.stopPropagation(); setVol(audio.volume - 0.05); }
-  };
+  volIn.oninput = () => setVol(Number(volIn.value));
 
   const at = (e: PointerEvent) => { const r = bar.getBoundingClientRect(); return ((e.clientX - r.left - 6) / (r.width - 12)) * D; };
   bar.onpointerdown = (e) => { bar.setPointerCapture(e.pointerId); root.classList.add('seeking'); seek(at(e)); };

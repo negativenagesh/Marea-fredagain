@@ -35,16 +35,34 @@ async function boot(): Promise<SceneHandle> {
     // extra space shows more of the painted world, which extends well past the frame.
     const host = document.getElementById('app')!;
     const fitStage = () => {
-      const W = host.clientWidth, H = host.clientHeight;
-      app.renderer.resize(W, H);
-      const k = Math.min(W / 1920, H / 1080), ox = (W - 1920 * k) / 2, oy = (H - 1080 * k) / 2;
-      app.stage.scale.set(k);
-      app.stage.position.set(ox, oy);
-      // screen-space overlays (vignette, grain) stretch to the whole canvas, not just the frame
-      for (const o of scene.screen.children) {
-        o.position.set(-ox / k, -oy / k);
-        o.scale.set(W / k / 1920, H / k / 1080);
+      const W = host.clientWidth, H = host.clientHeight, A = W / H;
+      // Choose the visible stage rectangle (stage px). The frame is 1920x1080; painted art reaches
+      // about 200 px past each side (with edge crowd) and 420 px above the top. Never leave empty bands:
+      //  - wide screens: show the full width and trim at most 120 px of sky/gear lip (more from the bottom)
+      //  - tall screens / phones: extend upward into the sky, then narrow around the DJ (min 700 px wide)
+      let vw: number, vh: number, x0: number, y0: number;
+      if (A >= 1920 / 1080) {
+        vh = Math.max(960, Math.min(1080, 1920 / A));
+        vw = A * vh;
+        x0 = 960 - vw / 2;
+        y0 = (1080 - vh) * 0.35;
+      } else {
+        vh = Math.min(1500, 1920 / A);
+        vw = Math.max(700, A * vh);
+        vh = vw / A;
+        x0 = 960 - vw / 2;
+        y0 = 1080 - vh;          // keep the gear at the bottom edge, extra room goes to the sky
       }
+      const k = W / vw;
+      app.renderer.resize(W, H);
+      app.stage.scale.set(k);
+      app.stage.position.set(-x0 * k, -y0 * k);
+      // screen-space overlays (vignette, grain) cover exactly the visible rectangle
+      for (const o of scene.screen.children) {
+        o.position.set(x0, y0);
+        o.scale.set(vw / 1920, vh / 1080);
+      }
+      document.body.classList.toggle('portrait', A < 1);
     };
     new ResizeObserver(fitStage).observe(host);
     fitStage();
