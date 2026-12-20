@@ -39,3 +39,10 @@ screen-left edges, faint ice on screen-right) are added per part by a filter in 
 
 Extras (`characters.dj.extras`, same pivot as the bone they replace): `head_eyesUp`, `head_eyesClosed`, `head_shout`,
 `hand_L/R_flat`, `hand_L/R_pinch`, `hand_L/R_point`, `hand_L/R_open`.
+
+## Runtime posing notes (p4 polish)
+- On-gear arms: the upper arm stays inside a world range (elbow below the shoulder, slightly outward) and the
+  forearm is foreshortened (sprite scaled along the bone, child joint moved) as it comes toward the camera;
+  raised arms foreshorten both bones uniformly. Sleeve cap shortened to ~95 px so it reads as a tee sleeve.
+- Scarf tail is simulated in world angles: calm drape over the chest / left shoulder (gravity floor), wind lift
+  and a travelling flutter wave toward screen-left; joint rotations still clamped to +/-30 deg.
