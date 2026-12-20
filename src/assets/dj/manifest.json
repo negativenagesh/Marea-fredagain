@@ -1,0 +1,363 @@
+{
+  "characters": {
+    "dj": {
+      "scale": 0.5,
+      "rootPosition": [
+        960,
+        800
+      ],
+      "parts": {
+        "torso": {
+          "file": "dj/torso.png",
+          "pivot": [
+            406,
+            400
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "chest": {
+          "file": "dj/chest.png",
+          "pivot": [
+            547,
+            515
+          ],
+          "offset": [
+            0,
+            -400
+          ]
+        },
+        "neck": {
+          "file": "dj/neck.png",
+          "pivot": [
+            109,
+            248
+          ],
+          "offset": [
+            0,
+            -410
+          ]
+        },
+        "head": {
+          "file": "dj/head.png",
+          "pivot": [
+            207,
+            448
+          ],
+          "offset": [
+            0,
+            -154
+          ]
+        },
+        "hair": {
+          "file": "dj/hair.png",
+          "pivot": [
+            188,
+            138
+          ],
+          "offset": [
+            0,
+            -336
+          ]
+        },
+        "headphones": {
+          "file": "dj/headphones.png",
+          "pivot": [
+            263,
+            271
+          ],
+          "offset": [
+            0,
+            -206
+          ]
+        },
+        "upperArm_L": {
+          "file": "dj/upperArm_L.png",
+          "pivot": [
+            198,
+            120
+          ],
+          "offset": [
+            -520,
+            -380
+          ],
+          "length": 480,
+          "restAngle": 104
+        },
+        "upperArm_R": {
+          "file": "dj/upperArm_R.png",
+          "pivot": [
+            118,
+            120
+          ],
+          "offset": [
+            520,
+            -380
+          ],
+          "length": 480,
+          "restAngle": 76
+        },
+        "forearm_L": {
+          "file": "dj/forearm_L.png",
+          "pivot": [
+            77.9,
+            75.7
+          ],
+          "offset": [
+            -116.1,
+            465.7
+          ],
+          "length": 460,
+          "restAngle": 68
+        },
+        "forearm_R": {
+          "file": "dj/forearm_R.png",
+          "pivot": [
+            226.1,
+            75.7
+          ],
+          "offset": [
+            116.1,
+            465.7
+          ],
+          "length": 460,
+          "restAngle": 112
+        },
+        "hand_L": {
+          "file": "dj/hand_L.png",
+          "pivot": [
+            75.2,
+            63.2
+          ],
+          "offset": [
+            172.3,
+            426.5
+          ],
+          "length": 256,
+          "restAngle": 76,
+          "tip": [
+            150.2,
+            307.7
+          ]
+        },
+        "hand_R": {
+          "file": "dj/hand_R.png",
+          "pivot": [
+            224.8,
+            63.2
+          ],
+          "offset": [
+            -172.3,
+            426.5
+          ],
+          "length": 256,
+          "restAngle": 104,
+          "tip": [
+            149.8,
+            307.7
+          ]
+        },
+        "scarf_0": {
+          "file": "dj/scarf_0.png",
+          "pivot": [
+            207,
+            124
+          ],
+          "offset": [
+            0,
+            0
+          ]
+        },
+        "scarf_1": {
+          "file": "dj/scarf_1.png",
+          "pivot": [
+            193,
+            69
+          ],
+          "offset": [
+            -156,
+            74
+          ],
+          "length": 220,
+          "restAngle": 122
+        },
+        "scarf_2": {
+          "file": "dj/scarf_2.png",
+          "pivot": [
+            262.4,
+            64.6
+          ],
+          "offset": [
+            -116.6,
+            186.6
+          ],
+          "length": 220,
+          "restAngle": 148
+        },
+        "scarf_3": {
+          "file": "dj/scarf_3.png",
+          "pivot": [
+            297.8,
+            60.2
+          ],
+          "offset": [
+            -186.6,
+            116.6
+          ],
+          "length": 220,
+          "restAngle": 170
+        },
+        "scarf_4": {
+          "file": "dj/scarf_4.png",
+          "pivot": [
+            297.2,
+            74.4
+          ],
+          "offset": [
+            -216.7,
+            38.2
+          ],
+          "length": 220,
+          "restAngle": 186
+        },
+        "scarf_5": {
+          "file": "dj/scarf_5.png",
+          "pivot": [
+            275.4,
+            117.4
+          ],
+          "offset": [
+            -218.8,
+            -23
+          ],
+          "length": 220,
+          "restAngle": 196
+        }
+      },
+      "extras": {
+        "head_eyesUp": {
+          "file": "dj/head_eyesUp.png",
+          "pivot": [
+            207,
+            448
+          ],
+          "replaces": "head"
+        },
+        "head_eyesClosed": {
+          "file": "dj/head_eyesClosed.png",
+          "pivot": [
+            207,
+            448
+          ],
+          "replaces": "head"
+        },
+        "head_shout": {
+          "file": "dj/head_shout.png",
+          "pivot": [
+            207,
+            448
+          ],
+          "replaces": "head"
+        },
+        "hand_L_flat": {
+          "file": "dj/hand_L_flat.png",
+          "pivot": [
+            75.2,
+            63.2
+          ],
+          "replaces": "hand_L",
+          "tip": [
+            165.7,
+            350.9
+          ]
+        },
+        "hand_L_pinch": {
+          "file": "dj/hand_L_pinch.png",
+          "pivot": [
+            75.2,
+            63.2
+          ],
+          "replaces": "hand_L",
+          "tip": [
+            252.6,
+            246.9
+          ]
+        },
+        "hand_L_point": {
+          "file": "dj/hand_L_point.png",
+          "pivot": [
+            75.2,
+            63.2
+          ],
+          "replaces": "hand_L",
+          "tip": [
+            239.8,
+            355.9
+          ]
+        },
+        "hand_L_open": {
+          "file": "dj/hand_L_open.png",
+          "pivot": [
+            199.2,
+            63.2
+          ],
+          "replaces": "hand_L",
+          "tip": [
+            233.4,
+            200.4
+          ]
+        },
+        "hand_R_flat": {
+          "file": "dj/hand_R_flat.png",
+          "pivot": [
+            201.8,
+            63.2
+          ],
+          "replaces": "hand_R",
+          "tip": [
+            111.3,
+            350.9
+          ]
+        },
+        "hand_R_pinch": {
+          "file": "dj/hand_R_pinch.png",
+          "pivot": [
+            213.8,
+            63.2
+          ],
+          "replaces": "hand_R",
+          "tip": [
+            36.4,
+            246.9
+          ]
+        },
+        "hand_R_point": {
+          "file": "dj/hand_R_point.png",
+          "pivot": [
+            192.8,
+            63.2
+          ],
+          "replaces": "hand_R",
+          "tip": [
+            28.2,
+            355.9
+          ]
+        },
+        "hand_R_open": {
+          "file": "dj/hand_R_open.png",
+          "pivot": [
+            235.8,
+            63.2
+          ],
+          "replaces": "hand_R",
+          "tip": [
+            201.6,
+            200.4
+          ]
+        }
+      }
+    }
+  }
+}
