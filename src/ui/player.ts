@@ -3,8 +3,14 @@ import type { Beatmap } from '../../contracts/types';
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-/** Bottom transport bar. The audio element stays the only clock; this just drives it. */
-export function initPlayer(audio: HTMLAudioElement, bm: Beatmap) {
+/** What the player needs from a media source: an <audio> element or the YouTube wrapper. */
+export interface MediaLike extends EventTarget {
+  currentTime: number; readonly paused: boolean; volume: number; muted: boolean;
+  play(): Promise<void>; pause(): void;
+}
+
+/** Bottom transport bar. The media source stays the only clock; this just drives it. */
+export function initPlayer(audio: MediaLike, bm: Beatmap) {
   const root = $('player'), bar = $('pl-bar'), knob = $('pl-knob');
   const cur = $('pl-cur'), dur = $('pl-dur'), sec = $('pl-section'), vol = $('pl-vol');
   const D = bm.duration;
@@ -18,17 +24,22 @@ export function initPlayer(audio: HTMLAudioElement, bm: Beatmap) {
   playBtn.classList.add('attn');
   let noTrack = false;
   const setHint = (txt: string | null) => { if (txt) { hint.textContent = txt; hint.classList.remove('hide'); } else hint.classList.add('hide'); };
-  audio.addEventListener('error', () => { if (!audio.src.startsWith('blob:')) { noTrack = true; setHint('Press play and pick your copy of the track'); } });
+  const el = audio instanceof HTMLMediaElement ? audio : null;
+  el?.addEventListener('error', () => { if (!el.src.startsWith('blob:')) { noTrack = true; setHint('Press play and pick your copy of the track'); } });
   audio.addEventListener('play', () => { setHint(null); playBtn.classList.remove('attn'); });
   file.onchange = () => {
     const f = file.files?.[0]; if (!f) return;
-    const t = audio.currentTime;
-    audio.src = URL.createObjectURL(f); noTrack = false;
-    audio.addEventListener('loadedmetadata', () => { audio.currentTime = t; audio.play().catch(() => {}); }, { once: true });
+    if (!el) return;
+    const t = el.currentTime;
+    el.src = URL.createObjectURL(f); noTrack = false;
+    el.addEventListener('loadedmetadata', () => { el.currentTime = t; el.play().catch(() => {}); }, { once: true });
   };
   const toggle = () => {
     if (noTrack) { file.click(); return; }
-    if (audio.paused) audio.play().catch((e) => { if (e?.name === 'NotSupportedError') { noTrack = true; file.click(); } }); else audio.pause();
+    if (audio.paused) audio.play().catch((e) => {
+      if (e?.name === 'NotSupportedError' && el) { noTrack = true; file.click(); }
+      else if (e?.name === 'NotAllowedError' && !el) setHint('Tap the YouTube player to start');
+    }); else audio.pause();
   };
   const seek = (t: number) => { audio.currentTime = Math.min(D - 0.05, Math.max(0, t)); paint(); };
   const sectionAt = (t: number) => bm.sections.findIndex((s) => t >= s.start && t < s.end);
@@ -85,10 +96,11 @@ const KIND_COLOR: Record<string, string> = { drop: '#e4572e', build: '#f2c14e', 
  * position fader, played part lit and pulsing with the live level near the playhead; plus a
  * small live spectrum. The live analyser starts on first play (browsers need a user gesture).
  */
-function createVisualizer(audio: HTMLAudioElement, bm: Beatmap, wave: HTMLCanvasElement, spec: HTMLCanvasElement) {
+function createVisualizer(audio: MediaLike, bm: Beatmap, wave: HTMLCanvasElement, spec: HTMLCanvasElement) {
   const D = bm.duration, env = bm.envelopes.overall, low = bm.envelopes.low;
   let an: AnalyserNode | null = null, bins: Uint8Array<ArrayBuffer> | null = null;
   audio.addEventListener('play', () => {
+    if (!(audio instanceof HTMLMediaElement)) return; // YouTube audio is cross-origin: use the beatmap envelopes
     if (an) { (an.context as AudioContext).resume(); return; }
     try {
       const ctx = new AudioContext();
@@ -125,7 +137,9 @@ function createVisualizer(audio: HTMLAudioElement, bm: Beatmap, wave: HTMLCanvas
     draw(k: number) {
       // live level + spectrum
       let live = 0;
+      const envAt = (arr: number[]) => arr[Math.min(arr.length - 1, Math.max(0, Math.round(audio.currentTime * 60)))] ?? 0;
       if (an && bins && !audio.paused) { an.getByteFrequencyData(bins); for (let i = 0; i < 24; i++) live += bins[i]; live /= 24 * 255; }
+      else if (!audio.paused) live = envAt(bm.envelopes.low);
       level += (live - level) * 0.35;
 
       const [w, h, r] = fit(wave), g = wave.getContext('2d')!;
@@ -149,6 +163,13 @@ function createVisualizer(audio: HTMLAudioElement, bm: Beatmap, wave: HTMLCanvas
       const N = 18, gap = Math.max(1, Math.round(sw / N / 4)), sbw = sw / N - gap;
       for (let i = 0; i < N; i++) {
         let v = 0;
+        if (!an && !audio.paused) {
+          // no analyser (YouTube): shape a spectrum from the measured low/mid/high envelopes
+          const x = i / (N - 1), e = bm.envelopes;
+          const lo = envAt(e.low), mi = envAt(e.mid), hi = envAt(e.high);
+          const band = x < 0.33 ? lo + (mi - lo) * (x / 0.33) : x < 0.66 ? mi + (hi - mi) * ((x - 0.33) / 0.33) : hi * (1 - (x - 0.66) * 0.8);
+          v = Math.min(1, band * (0.75 + 0.25 * Math.sin(audio.currentTime * 9 + i * 1.7) ** 2));
+        }
         if (an && bins && !audio.paused) {
           const a = Math.floor(Math.pow(i / N, 1.6) * bins.length * 0.8), b = Math.max(a + 1, Math.floor(Math.pow((i + 1) / N, 1.6) * bins.length * 0.8));
           for (let j = a; j < b; j++) v = Math.max(v, bins[j] / 255);
