@@ -173,23 +173,23 @@ function upperArmArt(sh) {
   s += celFill([arm], SKIN.base, SKIN.shade, -sh * 16, -4,
     fill(ell(-sh * 14, 176, 9, 30), SKIN.hi, 'opacity=".5"') +
     // shadow cast by the sleeve hem
-    fill('M -60,120 C -20,140 30,138 60,124 L 60,150 C 30,166 -20,168 -60,152 Z', SKIN.shade, 'opacity=".9"') +
+    fill('M -56,86 C -20,104 30,102 56,90 L 56,114 C 30,128 -20,130 -56,116 Z', SKIN.shade, 'opacity=".9"') +
     fill(ell(sh * 4, L + 4, 20, 16), SKIN.shade, 'opacity=".45"')).svg;
   s += tline(`M ${sh * 8},150 C ${sh * 17},176 ${sh * 18},200 ${sh * 11},222`, LINE.hair * 1.25, 'opacity=".65"');
   s += tline(`M ${-sh * 27},190 C ${-sh * 22},208 ${-sh * 20},220 ${-sh * 23},232`, LINE.hair * 1.1, 'opacity=".5"');
   s += tline(`M ${-sh * 14},${L + 14} q ${sh * 10},9 ${sh * 24},3`, LINE.hair * 1.1, 'opacity=".5"');
   // tee sleeve: deltoid cap centred on the shoulder joint (covers it at any rotation) + loose tube to the hem
-  const sleeve = `M -52,-2 C -52,-34 -28,-54 0,-54 C 28,-54 53,-34 53,0 C 55,50 53,96 50,128 C 24,146 -30,152 -62,138 C -63,96 -60,44 -52,-2 Z`;
+  const sleeve = `M -52,-2 C -52,-34 -28,-54 0,-54 C 28,-54 53,-34 53,0 C 53,34 50,66 47,92 C 24,104 -28,108 -51,98 C -53,66 -54,30 -52,-2 Z`;
   s += inkPass([sleeve], LINE.outer);
   s += celFill([sleeve], P.tee, P.teeShade, -sh * 15, -8,
-    fill(`M ${-sh * 30},-34 C ${-sh * 8},16 ${-sh * 0},76 ${-sh * 8},140 L ${sh * 8},140 C ${sh * 14},76 ${sh * 6},16 ${-sh * 30},-34 Z`, P.teeShade, 'opacity=".7"') +
-    fill('M -64,120 C -20,138 30,134 58,116 L 58,160 L -64,160 Z', P.teeShade, 'opacity=".5"') +
-    fill(`M ${-sh * 44},40 C ${-sh * 36},70 ${-sh * 36},100 ${-sh * 42},128 L ${-sh * 52},126 C ${-sh * 48},100 ${-sh * 48},70 ${-sh * 44},40 Z`, P.teeShade, 'opacity=".6"')).svg;
-  s += tline('M -60,126 C -24,142 28,138 51,118', LINE.hair * 1.4, 'opacity=".8"');
-  s += tline(`M ${-sh * 34},-30 C ${-sh * 18},14 ${-sh * 12},56 ${-sh * 15},100`, LINE.hair * 1.4, 'opacity=".75"');
-  s += tline(`M ${sh * 24},24 C ${sh * 31},60 ${sh * 31},92 ${sh * 26},120`, LINE.hair * 1.3, 'opacity=".65"');
-  s += tline(`M ${-sh * 1},66 C ${sh * 6},92 ${sh * 6},110 ${sh * 1},130`, LINE.hair * 1.1, 'opacity=".55"');
-  s += tline(`M ${-sh * 40},50 C ${-sh * 34},76 ${-sh * 34},100 ${-sh * 38},122`, LINE.hair * 1.1, 'opacity=".5"');
+    fill(`M ${-sh * 30},-34 C ${-sh * 8},12 ${-sh * 0},56 ${-sh * 6},104 L ${sh * 8},104 C ${sh * 14},56 ${sh * 6},12 ${-sh * 30},-34 Z`, P.teeShade, 'opacity=".7"') +
+    fill('M -60,84 C -20,100 30,98 54,82 L 54,120 L -60,120 Z', P.teeShade, 'opacity=".5"') +
+    fill(`M ${-sh * 44},30 C ${-sh * 37},52 ${-sh * 37},72 ${-sh * 42},92 L ${-sh * 50},92 C ${-sh * 48},72 ${-sh * 48},52 ${-sh * 44},30 Z`, P.teeShade, 'opacity=".6"')).svg;
+  s += tline('M -50,92 C -22,104 26,101 46,88', LINE.hair * 1.4, 'opacity=".8"');
+  s += tline(`M ${-sh * 34},-30 C ${-sh * 18},10 ${-sh * 12},44 ${-sh * 15},76`, LINE.hair * 1.4, 'opacity=".75"');
+  s += tline(`M ${sh * 24},20 C ${sh * 30},46 ${sh * 30},70 ${sh * 26},88`, LINE.hair * 1.3, 'opacity=".65"');
+  s += tline(`M ${-sh * 1},50 C ${sh * 5},66 ${sh * 5},80 ${sh * 1},94`, LINE.hair * 1.1, 'opacity=".55"');
+  s += tline(`M ${-sh * 40},40 C ${-sh * 35},58 ${-sh * 35},74 ${-sh * 38},90`, LINE.hair * 1.1, 'opacity=".5"');
   return s;
 }
 function forearmArt(sh, band) {

@@ -33,9 +33,10 @@ export interface Segment {
 
 export const SHOULDER: Record<Side, V2> = { L: [700, 410], R: [1220, 410] };
 export const ANCHOR: Record<Side, V2> = { L: [806, 834], R: [1116, 836] };
-export const FLOAT: Record<Side, V2> = { L: [826, 700], R: [1094, 700] };
+/** chest-height hover: WRIST positions (forearm toward the camera, relaxed hand hanging down) */
+export const FLOAT: Record<Side, V2> = { L: [734, 640], R: [1186, 640] };
 export const CUP_EST: Record<Side, V2> = { L: [800, 240], R: [1120, 240] };
-export const UP_WRIST: Record<Side, V2> = { L: [555, 12], R: [1365, 12] };
+export const UP_WRIST: Record<Side, V2> = { L: [505, 150], R: [1415, 150] };
 export const POINT_WRIST: Record<Side, V2> = { L: [470, 300], R: [1450, 300] };
 export const CLAP_TIP: Record<Side, V2> = { L: [948, 600], R: [972, 600] };
 

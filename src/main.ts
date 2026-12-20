@@ -4,6 +4,7 @@ import { loadAssets } from './core/assets';
 import { createScene } from './scene/scene';
 import { initPlayer } from './ui/player';
 import { logVisit } from './ui/visit';
+import { YouTubeMedia, hasLocalTrack } from './ui/youtube';
 import beatmap from '../data/beatmap.json';
 import choreo from '../data/choreo.json';
 
@@ -67,7 +68,11 @@ async function boot(): Promise<SceneHandle> {
     };
     new ResizeObserver(fitStage).observe(host);
     fitStage();
-    const audio = document.getElementById('audio') as HTMLAudioElement;
+    // local dev with the track file uses <audio>; everywhere else the official YouTube upload
+    const el = document.getElementById('audio') as HTMLAudioElement;
+    const useLocal = !params.has('yt') && await hasLocalTrack();
+    if (!useLocal) { el.removeAttribute('src'); el.load(); document.body.classList.add('yt'); }
+    const audio = useLocal ? el : new YouTubeMedia(document.getElementById('yt-player')!);
     initPlayer(audio, beatmap as Beatmap);
     logVisit();
     const loop = () => { draw(audio.currentTime); requestAnimationFrame(loop); };
