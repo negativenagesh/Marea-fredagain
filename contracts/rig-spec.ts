@@ -13,9 +13,10 @@ export const LAYERS = [
   'viaduct',    // arches scrolling below the train
   'train',      // carriage roof, hatch, sequencer windows on the carriage side
   'crowdBack',  // crowd behind the DJ (most of the crowd)
+  'booth',      // gear top surface + all moving parts (knobs, faders, platters, LEDs) — BEHIND the DJ so hands sit on top
   'dj',
   'crowdFront', // 1-3 people at the booth edges, partly cropped
-  'booth',      // foreground gear: decks, mixer, sampler, cables
+  'boothFront', // booth front lip/panel, dangling cables, bottles — in front of everything in the world
   'fx',         // star streak overlay, flashes
 ] as const;
 export type LayerName = (typeof LAYERS)[number];
@@ -30,6 +31,42 @@ export const SHOTS: Record<string, CameraState> = {
   hands:     { x: 960, y: 820, zoom: 2.1,  rot: 0 },
   crowd:     { x: 960, y: 470, zoom: 1.25, rot: 0 },
   outro:     { x: 960, y: 420, zoom: 0.7,  rot: 0 },
+};
+
+// ---------------------------------------------------------------- layout
+/**
+ * Shared stage layout (wide shot, zoom 1). Art, rig, crowd and world agents all
+ * use these numbers; tune only via an orchestrator PR.
+ *
+ *  - Booth: gear top surface seen slightly from above, from its far edge at
+ *    y = BOOTH_FAR_Y to its near edge at y = BOOTH_NEAR_Y; front lip below that
+ *    to the frame bottom. It spans wider than the frame (fisheye crops it).
+ *  - DJ: root (hips) at DJ_ROOT. NOTHING of the DJ except upper arms, forearms
+ *    and hands may draw below BOOTH_FAR_Y + 5 (art keeps a 15 px margin; the
+ *    animator keeps root bounce under 12 px). Arms reach onto the gear.
+ *  - Every interactive gear target must lie within REACH px of the matching
+ *    shoulder at rest (leaning may add ~60 px).
+ *  - Crowd stands on the carriage roof behind the booth: hips between
+ *    CROWD_ROOT_Y[0] and [1], scale 0.7..1.0 by depth, heads roughly y 380..600.
+ *  - Train roof (our carriage) is the floor from y ~620 (far) to the booth.
+ *    The rest of the train curves away behind on the viaduct in the band
+ *    y 480..680, its lit windows visible; the ringed planet sits upper right.
+ *  - Wind blows from screen right to screen left (engine is off-screen right).
+ */
+export const LAYOUT = {
+  BOOTH_FAR_Y: 800,
+  BOOTH_NEAR_Y: 990,
+  DJ_ROOT: [960, 800] as [number, number],
+  DJ_HEAD_CENTER: [960, 410] as [number, number],
+  DJ_HEAD_HEIGHT: 190,          // cartoon proportions: big head
+  DJ_SHOULDERS: [[820, 575], [1100, 575]] as [[number, number], [number, number]],
+  ARM: { upper: 175, fore: 165, hand: 60 },
+  REACH: 400,
+  GEAR_CENTERS: {               // x centre of each unit on the gear surface, y of its centre
+    sampler: [330, 900], deckL: [610, 900], mixer: [960, 905], deckR: [1310, 900], fxUnit: [1610, 900],
+  } as Record<string, [number, number]>,
+  CROWD_ROOT_Y: [690, 790] as [number, number],
+  ROOF_FAR_Y: 620,
 };
 
 // ---------------------------------------------------------------- skeleton
