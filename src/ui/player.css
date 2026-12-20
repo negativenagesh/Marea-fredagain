@@ -1,0 +1,41 @@
+:root { --space:#070b1f; --body:#17181f; --panel:#23252f; --edge:#3a3d4b; --brass:#f2c14e; --ember:#e4572e; --ice:#a8dadc; --ink:#e9ebf5; --dim:#8a8fa6; --green:#3ddc84; --bar-h:56px; }
+html, body { margin:0; height:100%; background:var(--space); overflow:hidden; color:var(--ink); font:12px/1.2 -apple-system, "Segoe UI", Roboto, sans-serif; }
+#app { position:fixed; inset:0 0 var(--bar-h) 0; display:grid; place-items:center; }
+#stage { width:min(100vw, calc((100vh - var(--bar-h)) * 16 / 9)); height:auto; aspect-ratio:16/9; display:block; }
+body.render #app { inset:0; } body.render #stage { width:1920px; height:1080px; } body.render #player { display:none; }
+
+/* a slim strip of DJ hardware: brushed panel, screws of light at the top edge, tiny silk-screen labels */
+#player { position:fixed; left:0; right:0; bottom:0; height:var(--bar-h); box-sizing:border-box; display:flex; align-items:stretch; gap:6px; padding:5px 8px; background:linear-gradient(#1d1f28, var(--body)); border-top:2px solid #0b0c10; box-shadow:inset 0 1px 0 #3a3d4b; }
+#player small { display:block; font-size:8px; line-height:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); text-align:center; user-select:none; }
+.pl-unit { display:flex; align-items:center; gap:8px; padding:0 8px; background:var(--panel); border:1px solid #0b0c10; border-radius:5px; box-shadow:inset 0 1px 0 #ffffff12; }
+.pl-unit label { display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; }
+.pl-scrub { flex:1; min-width:0; }
+
+.pl-led { width:7px; height:7px; border-radius:50%; background:#3a1512; border:1px solid #0b0c10; flex:none; }
+.playing .pl-led { background:var(--green); box-shadow:0 0 6px var(--green); }
+.pl-lcd { background:#0b1020; border:1px solid #000; border-radius:3px; padding:3px 7px 2px; min-width:74px; box-shadow:inset 0 0 6px #000; }
+.pl-lcd b { display:block; font:600 11px/13px ui-monospace, Menlo, monospace; color:var(--ice); text-transform:uppercase; white-space:nowrap; text-align:center; }
+.pl-num { min-width:34px; } .pl-num b { color:var(--brass); }
+
+.pl-key { width:28px; height:24px; border-radius:4px; border:1px solid #0b0c10; background:linear-gradient(#34374470, #1b1c2470), #2a2c37; color:var(--ink); display:grid; place-items:center; padding:0; cursor:pointer; box-shadow:0 2px 0 #0b0c10, inset 0 1px 0 #ffffff1c; }
+.pl-key svg { width:13px; height:13px; fill:currentColor; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.pl-key:hover { color:var(--brass); } .pl-key:active { transform:translateY(2px); box-shadow:0 0 0 #0b0c10; }
+.pl-key:focus-visible, .pl-bar:focus-visible, .pl-dial:focus-visible { outline:2px solid var(--ice); outline-offset:2px; }
+.pl-main { width:34px; color:var(--green); } .playing .pl-main { box-shadow:0 2px 0 #0b0c10, 0 0 8px #3ddc8466; }
+.pl-main .i-pause { display:none; } .playing .pl-main .i-pause { display:block; } .playing .pl-main .i-play { display:none; }
+.muted #pl-mute { color:var(--ember); } .muted #pl-mute .wave { display:none; }
+
+.pl-time { font:600 11px ui-monospace, Menlo, monospace; color:var(--ice); width:34px; text-align:center; flex:none; }
+.pl-track { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.pl-bar { position:relative; height:22px; cursor:pointer; touch-action:none; background:#0b0c10; border-radius:3px; box-shadow:inset 0 1px 3px #000; }
+.pl-sections { position:absolute; inset:9px 6px; display:flex; } .pl-sections i { height:100%; border-right:1px solid #0b0c10; box-sizing:border-box; background:var(--edge); }
+.pl-sections i.drop { background:var(--ember); } .pl-sections i.build { background:#8a6f2c; } .pl-sections i.breakdown { background:#4b3f8f; }
+.pl-fill { position:absolute; left:6px; top:9px; height:4px; width:0; background:#ffffff40; }
+.pl-cap { position:absolute; top:2px; left:6px; width:10px; height:18px; margin-left:-5px; border-radius:2px; background:linear-gradient(#d9dce8, #8d93a6); border:1px solid #0b0c10; box-shadow:0 1px 2px #000; }
+.pl-cap::after { content:""; position:absolute; left:4px; top:2px; bottom:2px; width:1px; background:#0b0c10; }
+
+.pl-dial { width:24px; height:24px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #4a4d5c, #0d0e12 70%); border:1px solid #0b0c10; box-shadow:0 2px 0 #0b0c10; position:relative; cursor:ns-resize; touch-action:none; }
+.pl-dial i { position:absolute; left:50%; top:2px; width:2px; height:8px; margin-left:-1px; background:var(--brass); border-radius:1px; transform-origin:50% 10px; }
+
+@media (max-width:760px) { .pl-info, .pl-num, #pl-full, #pl-full + small { display:none; } .pl-unit { padding:0 5px; gap:5px; } }
+@media (prefers-reduced-motion:reduce) { .pl-key:active { transform:none; } }
