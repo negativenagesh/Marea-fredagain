@@ -4,19 +4,40 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Starline Sleeper</title>
-  <style>
-    html, body { margin: 0; height: 100%; background: #070b1f; overflow: hidden; }
-    #app { position: fixed; inset: 0; display: grid; place-items: center; }
-    #stage { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
-    body.render #stage { width: 1920px; height: 1080px; }
-    body.render #ui { display: none; }
-    #ui { position: fixed; left: 12px; bottom: 12px; }
-    #ui audio { width: min(600px, 90vw); }
-  </style>
+  <link rel="stylesheet" href="/src/ui/player.css" />
 </head>
 <body>
   <div id="app"></div>
-  <div id="ui"><audio id="audio" src="/media/track.mp3" controls preload="auto"></audio></div>
+  <footer id="player" aria-label="Player">
+    <div class="pl-unit pl-info">
+      <i class="pl-led" id="pl-led" aria-hidden="true"></i>
+      <div class="pl-lcd"><b id="pl-section">ready</b><small>section</small></div>
+    </div>
+    <div class="pl-unit pl-transport">
+      <label><button id="pl-prev" class="pl-key" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button><small>prev</small></label>
+      <label><button id="pl-play" class="pl-key pl-main" aria-label="Play or pause"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 4l14 8-14 8z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></button><small>play</small></label>
+      <label><button id="pl-next" class="pl-key" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button><small>next</small></label>
+    </div>
+    <div class="pl-unit pl-scrub">
+      <span id="pl-cur" class="pl-time">0:00</span>
+      <div class="pl-track">
+        <div id="pl-bar" class="pl-bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuenow="0">
+          <div id="pl-sections" class="pl-sections"></div>
+          <div id="pl-fill" class="pl-fill"></div>
+          <div id="pl-knob" class="pl-cap"></div>
+        </div>
+        <small>position</small>
+      </div>
+      <span id="pl-dur" class="pl-time">0:00</span>
+    </div>
+    <div class="pl-unit pl-out">
+      <div class="pl-lcd pl-num"><b id="pl-bpm">0</b><small>bpm</small></div>
+      <label><div id="pl-vol" class="pl-dial" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><i></i></div><small>vol</small></label>
+      <label><button id="pl-mute" class="pl-key" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 8c2 2 2 6 0 8" fill="none"/></svg></button><small>mute</small></label>
+      <label><button id="pl-full" class="pl-key" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none"/></svg></button><small>full</small></label>
+    </div>
+  </footer>
+  <audio id="audio" src="/media/track.mp3" preload="auto"></audio>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
