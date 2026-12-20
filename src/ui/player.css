@@ -88,3 +88,9 @@ body.render #credit { display:none; }
 }
 @media (pointer:coarse) { .pl-vol { display:none; } .pl-volume { grid-template-columns:auto; } }
 @media (prefers-reduced-motion:reduce) { .pl-hint, .pl-main.attn { animation:none; } }
+
+/* official YouTube embed (shown only when the track is streamed from YouTube) */
+#yt-mini { display:none; position:fixed; left:12px; bottom:calc(var(--bar-h) + env(safe-area-inset-bottom) + 12px); z-index:4; padding:5px 5px 3px; background:var(--panel); border:1px solid #0b0c10; border-radius:6px; box-shadow:0 6px 20px #000c, inset 0 1px 0 #ffffff12; }
+#yt-mini iframe { display:block; width:200px; height:200px; border:0; border-radius:3px; }
+#yt-mini small { display:block; margin-top:3px; font-size:8px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); text-align:center; }
+body.yt #yt-mini { display:block; } body.render #yt-mini { display:none; }
