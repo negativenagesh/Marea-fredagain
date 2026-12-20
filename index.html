@@ -13,6 +13,7 @@
     <div class="pl-unit pl-info">
       <i class="pl-led" id="pl-led" aria-hidden="true"></i>
       <div class="pl-lcd"><b id="pl-section">ready</b><small>section</small></div>
+      <div class="pl-lcd pl-spec"><canvas id="pl-spec" aria-hidden="true"></canvas><small>spectrum</small></div>
     </div>
     <div class="pl-unit pl-transport">
       <label><button id="pl-prev" class="pl-key" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button><small>prev</small></label>
@@ -23,8 +24,7 @@
       <span id="pl-cur" class="pl-time">0:00</span>
       <div class="pl-track">
         <div id="pl-bar" class="pl-bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuenow="0">
-          <div id="pl-sections" class="pl-sections"></div>
-          <div id="pl-fill" class="pl-fill"></div>
+          <canvas id="pl-wave" class="pl-wave" aria-hidden="true"></canvas>
           <div id="pl-knob" class="pl-cap"></div>
         </div>
         <small>position</small>
