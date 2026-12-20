@@ -1,8 +1,8 @@
 import { Assets, Container, Sprite, Texture } from 'pixi.js';
 import { BONES, PART_ORDER } from '../../contracts/rig-spec';
 
-/** All SVGs under src/assets, keyed by path relative to src/assets (e.g. "dj/chest.svg"). */
-const svgUrls = import.meta.glob('../assets/**/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+/** All art under src/assets (PNG/WebP with alpha, or SVG), keyed by path relative to src/assets (e.g. "dj/chest.png"). */
+const svgUrls = import.meta.glob('../assets/**/*.{png,webp,svg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 // Every manifest*.json under src/assets is merged (characters/props/world/booth keys combined).
 const manifests = import.meta.glob('../assets/**/manifest*.json', { eager: true, import: 'default' }) as Record<string, Partial<Manifest>>;
 
@@ -35,7 +35,8 @@ export async function loadAssets(): Promise<AssetLib> {
   await Promise.all(
     Object.entries(svgUrls).map(async ([key, url]) => {
       const file = key.replace('../assets/', '');
-      byFile[file] = await Assets.load({ src: url, data: { resolution: 2 } });
+      // SVGs rasterise at 2x; bitmaps are used at native pixels (author them at 2x and set scale 0.5 if needed)
+      byFile[file] = await Assets.load(file.endsWith('.svg') ? { src: url, data: { resolution: 2 } } : url);
     }),
   );
   return { manifest, tex: (f) => byFile[f] ?? Texture.EMPTY };
