@@ -90,7 +90,7 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
     const up = sstep((arm.sh[1] + 40 - wy) / 180) * free;
     const g = clamp(raw / (0.96 * L), 0.5, 1);
     const gear = sstep((wy - arm.sh[1] - 90) / 170) * free;
-    return { gear, lo: LIM[side].lo, hi: LIM[side].hi, fPref: 0.76, fMin: 0.55, u: 1 + (g - 1) * up };
+    return { gear, lo: LIM[side].lo, hi: LIM[side].hi, fPref: 0.76, fMin: 0.4, u: 1 + (g - 1) * up };
   };
   const solveN = (side: Side, wx: number, wy: number) => solveArmN(arms[side], wx, wy, optsFor(side, wx, wy));
 
@@ -163,17 +163,20 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
     const d = fore + 0.55 * (((want - fore + 540) % 360) - 180);
     return clamp(d, fore - 36, fore + 36);
   };
-  const clampToFore = (deg: number, a2: number) => {
+  /** wrist limit: +/-40 deg, wider when the forearm is foreshortened (it points at the camera,
+   *  so a hand bent down toward the gear projects to a larger 2D angle) */
+  const clampToFore = (deg: number, a2: number, f = 1) => {
     const fore = a2 / D;
     const rel = ((deg - fore + 540) % 360) - 180;
-    return fore + clamp(rel, -40, 40);
+    const lim = 40 + 32 * sstep((0.95 - f) / 0.3);
+    return fore + clamp(rel, -lim, lim);
   };
 
   function resolve(side: Side, ep: Endpoint): Resolved {
     const arm = arms[side];
     if (ep.mode === 'wrist') {
       const sol = solveN(side, ep.p[0], ep.p[1]);
-      return { wrist: ep.p, deg: clampToFore(ep.deg ?? autoDeg(side, sol.a2), sol.a2), art: ep.art };
+      return { wrist: ep.p, deg: clampToFore(ep.deg ?? autoDeg(side, sol.a2), sol.a2, sol.f), art: ep.art };
     }
     const v = tipVec(side, ep.art);
     let deg = ep.deg ?? (side === 'L' ? 84 : 96);
@@ -181,7 +184,7 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
     for (let i = 0; i < 3; i++) {
       w = wristForTip(arm, ep.p, v, deg * D);
       const sol = solveN(side, w[0], w[1]);
-      deg = ep.deg !== undefined ? clampToFore(ep.deg, sol.a2) : autoDeg(side, sol.a2);
+      deg = ep.deg !== undefined ? clampToFore(ep.deg, sol.a2, sol.f) : autoDeg(side, sol.a2);
     }
     w = wristForTip(arm, ep.p, v, deg * D);
     return { wrist: w, deg, art: ep.art };
@@ -233,7 +236,7 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
 
   function restEp(seg: Segment | undefined, side: Side, t: number, nodY: number): Endpoint {
     if (!seg || seg.restKind === 'anchor') { const a = ANCHOR[side]; return { mode: 'tip', p: [a[0], a[1] - 6 - nodY * 0.4], art: 'rest' }; }
-    if (seg.restKind === 'float') { const f = FLOAT[side]; return { mode: 'tip', p: [f[0], f[1] + nodY], art: 'rest' }; }
+    if (seg.restKind === 'float') { const f = FLOAT[side]; return { mode: 'wrist', p: [f[0], f[1] + nodY], art: 'rest', deg: side === 'R' ? 104 : 76 }; }
     const c = seg.target ? booth.contact(seg.target, seg.te, side) : ANCHOR[side];
     return { mode: 'tip', p: [c[0] + (side === 'L' ? -6 : 6), c[1] - 16 - nodY * 0.3], art: 'rest' };
   }
@@ -422,7 +425,7 @@ export function buildPerformer(layers: Layers, data: SceneData, booth: Booth) {
       ua.position.set(ua.position.x + ld[0] / arm.s, ua.position.y + ld[1] / arm.s);
       arm.sh = [arm.sh[0] + sd[0], arm.sh[1] + sd[1]];
       const sol = solveN(side, r.wrist[0], r.wrist[1]);
-      const deg = clampToFore(r.deg, sol.a2);
+      const deg = clampToFore(r.deg, sol.a2, sol.f);
       const rots = armRotations(arm, sol, deg * D);
       ua.rotation = rots.upper;
       const fb = B[`forearm_${side}`];

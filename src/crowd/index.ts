@@ -11,6 +11,7 @@ import type { CrowdCue, CrowdState, FrameContext } from '../../contracts/types';
 import { LAYOUT } from '../../contracts/rig-spec';
 import { buildRig, type AssetLib, type Rig } from '../core/assets';
 import { hash01 } from '../core/rng';
+import { apply as applyM, worldOf } from '../rig/ik';
 import { PERSONAS, type Persona, type Side } from './personas';
 import {
   arm, basePose, blendPose, bounce, chat, climb, handsUp, jump, still, sway,
@@ -52,6 +53,65 @@ interface Person {
   faces: Partial<Record<Face, Sprite>>;
   /** where this person climbs in (beat), or -Infinity if present from the start */
   arriveB: number;
+  /** phone sprites held in a hand (kept below the top of the wide frame) */
+  phones: Partial<Record<Side, Sprite>>;
+}
+
+// close-up framing: hands of people beside the DJ stay out of this stage-space box,
+// and filmed phones stay below the top of the wide frame.
+const KEEP = { x0: 700, x1: 1220, y0: 120, y1: 780, margin: 22 };
+const PHONE_TOP = 64;
+
+/** Newton steps on one bone angle (radians) to bring `pen()` (>0 = violation) down to 0. */
+function relax(bone: Container, pen: () => number, maxDeg: number, iters = 3) {
+  const base = bone.rotation;
+  for (let it = 0; it < iters; it++) {
+    const p0 = pen();
+    if (p0 <= 0) return;
+    const r0 = bone.rotation;
+    bone.rotation = r0 + 2 * RAD;
+    const g = (pen() - p0) / 2;
+    bone.rotation = r0;
+    if (Math.abs(g) < 0.05) return;
+    const d = clamp(-p0 / g, -20, 20);
+    bone.rotation = base + clamp((r0 - base) / RAD + d, -maxDeg, maxDeg) * RAD;
+  }
+}
+
+function keepClear(per: Person) {
+  const { rig } = per;
+  const b = rig.bones;
+  for (const s of ['L', 'R'] as Side[]) {
+    const ua = b[`upperArm_${s}`], fa = b[`forearm_${s}`], hb = b[`hand_${s}`];
+    if (!ua || !fa || !hb) continue;
+    const phone = per.phones[s];
+    if (phone) {
+      const tex = phone.texture, pv = phone.pivot;
+      const top = () => {
+        const m = worldOf(hb, rig.root);
+        let y = 1e9;
+        for (const [x, yy] of [[0, 0], [tex.width, 0], [0, tex.height], [tex.width, tex.height]]) y = Math.min(y, applyM(m, x - pv.x, yy - pv.y)[1]);
+        return y;
+      };
+      const pen = () => PHONE_TOP - top();
+      relax(ua, pen, 40);
+      relax(fa, pen, 40);
+    }
+    // only people standing beside the DJ (shoulder outside the box) are pushed out of it
+    const sh = applyM(worldOf(ua, rig.root), 0, 0);
+    if (sh[0] > KEEP.x0 && sh[0] < KEEP.x1) continue;
+    const pen = () => {
+      const w = applyM(worldOf(hb, rig.root), 0, 0);
+      const e = applyM(worldOf(fa, rig.root), 0, 0);
+      let p = -1e9;
+      for (const q of [w, [w[0] + (w[0] - e[0]) * 0.4, w[1] + (w[1] - e[1]) * 0.4]]) {
+        p = Math.max(p, Math.min(q[0] - KEEP.x0, KEEP.x1 - q[0], q[1] - KEEP.y0, KEEP.y1 - q[1]));
+      }
+      return p + KEEP.margin;
+    };
+    relax(ua, pen, 45);
+    relax(fa, pen, 50);
+  }
 }
 
 /** Arm from manifest hint angles (Pixi degrees), side-normalised. */
@@ -268,6 +328,7 @@ export function createCrowd(): SceneModule {
       set(`forearm_${s}`, sg * f);
       set(`hand_${s}`, sg * clamp(a.h, -45, 45));
     }
+    keepClear(per);
   }
 
   return {
@@ -288,6 +349,7 @@ export function createCrowd(): SceneModule {
         const scale = def.scale ?? 0.5;
         // faces & props: extra sprites inside the bone they replace
         const faces: Person['faces'] = {};
+        const phones: Person['phones'] = {};
         const headSprite = rig.bones.head?.children[0] as Sprite | undefined;
         if (headSprite) faces.base = headSprite;
         for (const [name, ex] of Object.entries(def.extras ?? {})) {
@@ -303,6 +365,7 @@ export function createCrowd(): SceneModule {
             s.visible = false;
           } else {
             // props stay in hand all the time
+            if (/phone/.test(name) && /^hand_[LR]$/.test(bone)) phones[bone.slice(-1) as Side] = s;
             const base = c.children[0];
             if (base && base !== s) base.visible = false;
           }
@@ -317,7 +380,7 @@ export function createCrowd(): SceneModule {
         if (p.group > 0 && climbs[p.group - 1] !== undefined) arriveB = cueB[climbs[p.group - 1]] + 0.5 + p.climbOrder * 1.6;
         const per: Person = {
           p, rig, def, kit: makeKit(def, p), depth: scale * 2, lift,
-          home: [def.rootPosition[0], def.rootPosition[1]], faces, arriveB,
+          home: [def.rootPosition[0], def.rootPosition[1]], faces, arriveB, phones,
         };
         people.push(per);
         (def.layer === 'crowdFront' ? layers.crowdFront : layers.crowdBack).addChild(rig.root);
