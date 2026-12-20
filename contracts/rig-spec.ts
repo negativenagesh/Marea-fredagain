@@ -11,7 +11,7 @@ export const LAYERS = [
   'starsNear',
   'steam',      // engine steam trailing back
   'viaduct',    // arches scrolling below the train
-  'train',      // carriage roof, hatch, sequencer windows on the carriage side
+  'train',      // overhead truss canopy + tube lights, carriage roof, hatch, the train curving away with sequencer windows
   'crowdBack',  // crowd behind the DJ (most of the crowd)
   'booth',      // gear top surface + all moving parts (knobs, faders, platters, LEDs) — BEHIND the DJ so hands sit on top
   'dj',
@@ -25,48 +25,57 @@ export type LayerName = (typeof LAYERS)[number];
 export interface CameraState { x: number; y: number; zoom: number; rot: number }
 /** Named shots, values are stage-space centre + zoom. Stage agent may tune. */
 export const SHOTS: Record<string, CameraState> = {
-  establish: { x: 960, y: 480, zoom: 0.78, rot: 0 },
-  wide:      { x: 960, y: 560, zoom: 1.0,  rot: 0 },
-  booth:     { x: 960, y: 520, zoom: 1.45, rot: 0 },
-  hands:     { x: 960, y: 820, zoom: 2.1,  rot: 0 },
-  crowd:     { x: 960, y: 470, zoom: 1.25, rot: 0 },
-  outro:     { x: 960, y: 420, zoom: 0.7,  rot: 0 },
+  establish: { x: 960, y: 430, zoom: 0.8,  rot: 0 },
+  wide:      { x: 960, y: 540, zoom: 1.0,  rot: 0 },
+  booth:     { x: 960, y: 430, zoom: 1.35, rot: 0 },
+  hands:     { x: 1000, y: 880, zoom: 1.9, rot: 0 },
+  crowd:     { x: 960, y: 380, zoom: 1.2,  rot: 0 },
+  outro:     { x: 960, y: 360, zoom: 0.75, rot: 0 },
 };
 
 // ---------------------------------------------------------------- layout
 /**
- * Shared stage layout (wide shot, zoom 1). Art, rig, crowd and world agents all
- * use these numbers; tune only via an orchestrator PR.
+ * Shared stage layout (wide shot, zoom 1), measured from the style reference
+ * (media/reference.webp scaled to 1920x1080). Composition must read like it:
+ * close, low, slightly fisheye camera right at the booth; the DJ big in the
+ * centre third; a dense crowd packed shoulder to shoulder right behind and
+ * beside him, heads overlapping, nearly as large as the DJ; gear filling the
+ * bottom third; an overhead truss canopy with glowing vertical tube lights.
+ * Near-realistic proportions (head about 1/7 of body height), NOT chibi.
  *
- *  - Booth: gear top surface seen slightly from above, from its far edge at
- *    y = BOOTH_FAR_Y to its near edge at y = BOOTH_NEAR_Y; front lip below that
- *    to the frame bottom. It spans wider than the frame (fisheye crops it).
- *  - DJ: root (hips) at DJ_ROOT. NOTHING of the DJ except upper arms, forearms
- *    and hands may draw below BOOTH_FAR_Y + 5 (art keeps a 15 px margin; the
- *    animator keeps root bounce under 12 px). Arms reach onto the gear.
- *  - Every interactive gear target must lie within REACH px of the matching
- *    shoulder at rest (leaning may add ~60 px).
- *  - Crowd stands on the carriage roof behind the booth: hips between
- *    CROWD_ROOT_Y[0] and [1], scale 0.7..1.0 by depth, heads roughly y 380..600.
- *  - Train roof (our carriage) is the floor from y ~620 (far) to the booth.
- *    The rest of the train curves away behind on the viaduct in the band
- *    y 480..680, its lit windows visible; the ringed planet sits upper right.
+ *  - Booth: gear top surface from y = BOOTH_FAR_Y to the frame bottom, wider
+ *    than the frame (fisheye curves it). Front lip mostly below frame.
+ *  - DJ: root (hips) at DJ_ROOT, hidden by the gear. NOTHING of the DJ except
+ *    upper arms, forearms and hands may draw below BOOTH_FAR_Y + 5 (art keeps
+ *    a 15 px margin; the animator keeps root bounce under 12 px). He leans over
+ *    the gear; arms reach well onto it.
+ *  - Interactive gear targets lie within REACH px of the matching shoulder
+ *    (screen-left shoulder for deckL/sampler/ch1-2, screen-right for the rest);
+ *    leaning adds ~60 px.
+ *  - Crowd: hips hidden behind gear/each other between CROWD_ROOT_Y[0..1],
+ *    scale 0.85..1.05, heads roughly y 200..560, filling the width either side
+ *    of the DJ in 2-3 overlapping rows; 1-2 people at each booth corner in
+ *    crowdFront, cropped by the frame edge.
+ *  - Background shows only above/between heads (y < ~420): the truss canopy
+ *    (layer train) with tube lights, the rest of the train curving away on the
+ *    viaduct in the band y 260..440, the ringed planet upper right, stars.
  *  - Wind blows from screen right to screen left (engine is off-screen right).
+ *  - L/R suffixes always mean SCREEN left/right.
  */
 export const LAYOUT = {
-  BOOTH_FAR_Y: 800,
-  BOOTH_NEAR_Y: 990,
+  BOOTH_FAR_Y: 780,
+  BOOTH_NEAR_Y: 1080,
   DJ_ROOT: [960, 800] as [number, number],
-  DJ_HEAD_CENTER: [960, 410] as [number, number],
-  DJ_HEAD_HEIGHT: 190,          // cartoon proportions: big head
-  DJ_SHOULDERS: [[820, 575], [1100, 575]] as [[number, number], [number, number]],
-  ARM: { upper: 175, fore: 165, hand: 60 },
-  REACH: 400,
-  GEAR_CENTERS: {               // x centre of each unit on the gear surface, y of its centre
-    sampler: [330, 900], deckL: [610, 900], mixer: [960, 905], deckR: [1310, 900], fxUnit: [1610, 900],
+  DJ_HEAD_CENTER: [960, 215] as [number, number],
+  DJ_HEAD_HEIGHT: 250,          // incl. hair; near-realistic proportions
+  DJ_SHOULDERS: [[700, 410], [1220, 410]] as [[number, number], [number, number]],
+  ARM: { upper: 240, fore: 230, hand: 90 },
+  REACH: 560,
+  GEAR_CENTERS: {               // centre of each unit on the gear surface (stage px)
+    deckL: [170, 850], sampler: [550, 870], mixer: [1000, 960], deckR: [1560, 860], fxUnit: [1840, 910],
   } as Record<string, [number, number]>,
-  CROWD_ROOT_Y: [690, 790] as [number, number],
-  ROOF_FAR_Y: 620,
+  CROWD_ROOT_Y: [760, 900] as [number, number],
+  ROOF_FAR_Y: 600,
 };
 
 // ---------------------------------------------------------------- skeleton
