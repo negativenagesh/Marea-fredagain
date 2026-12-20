@@ -1,8 +1,8 @@
 :root { --space:#070b1f; --body:#17181f; --panel:#23252f; --edge:#3a3d4b; --brass:#f2c14e; --ember:#e4572e; --ice:#a8dadc; --ink:#e9ebf5; --dim:#8a8fa6; --green:#3ddc84; --bar-h:56px; }
 html, body { margin:0; height:100%; background:var(--space); overflow:hidden; color:var(--ink); font:12px/1.2 -apple-system, "Segoe UI", Roboto, sans-serif; }
-#app { position:fixed; inset:0 0 var(--bar-h) 0; display:grid; place-items:center; }
-#stage { width:min(100vw, calc((100vh - var(--bar-h)) * 16 / 9)); height:auto; aspect-ratio:16/9; display:block; }
-body.render #app { inset:0; } body.render #stage { width:1920px; height:1080px; } body.render #player { display:none; }
+#app { position:fixed; inset:0 0 var(--bar-h) 0; }
+#stage { position:absolute; inset:0; width:100%; height:100%; display:block; }
+body.render #app { inset:0; } body.render #stage { position:static; width:1920px; height:1080px; } body.render #player { display:none; }
 
 /* a slim strip of DJ hardware: brushed panel, screws of light at the top edge, tiny silk-screen labels */
 #player { position:fixed; left:0; right:0; bottom:0; height:var(--bar-h); box-sizing:border-box; display:flex; align-items:stretch; gap:6px; padding:5px 8px; background:linear-gradient(#1d1f28, var(--body)); border-top:2px solid #0b0c10; box-shadow:inset 0 1px 0 #3a3d4b; }
