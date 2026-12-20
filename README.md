@@ -10,6 +10,10 @@ train crossing a viaduct through space, every movement locked to the track.
 2. `npm install`
 3. `npm run dev` and open the printed URL. `?t=SECONDS` shows a single still.
 
+## Backend
+
+`npm run server` starts the API on port 8787: `/api/health`, `/api/track`, `/api/beatmap`, `/api/choreo` and `/media/track.mp3` (range requests). The dev server proxies `/api` to it.
+
 ## Analysis
 
 `python3 -m venv .venv && .venv/bin/pip install librosa` then `npm run analyze`
