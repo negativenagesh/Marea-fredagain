@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starline Sleeper</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #070b1f; overflow: hidden; }
+    #app { position: fixed; inset: 0; display: grid; place-items: center; }
+    #stage { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
+    body.render #stage { width: 1920px; height: 1080px; }
+    body.render #ui { display: none; }
+    #ui { position: fixed; left: 12px; bottom: 12px; }
+    #ui audio { width: min(600px, 90vw); }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="ui"><audio id="audio" src="/media/track.mp3" controls preload="auto"></audio></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
