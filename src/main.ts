@@ -2,6 +2,7 @@ import { Application } from 'pixi.js';
 import type { Beatmap, Choreo, SceneHandle } from '../contracts/types';
 import { loadAssets } from './core/assets';
 import { createScene } from './scene/scene';
+import { initPlayer } from './ui/player';
 import beatmap from '../data/beatmap.json';
 import choreo from '../data/choreo.json';
 
@@ -30,9 +31,11 @@ async function boot(): Promise<SceneHandle> {
 
   if (!RENDER) {
     const audio = document.getElementById('audio') as HTMLAudioElement;
+    initPlayer(audio, beatmap as Beatmap);
     const loop = () => { draw(audio.currentTime); requestAnimationFrame(loop); };
     const t0 = params.get('t');
-    if (t0 !== null) draw(Number(t0)); else requestAnimationFrame(loop);
+    if (t0 !== null) audio.currentTime = Number(t0);
+    requestAnimationFrame(loop);
   } else {
     document.body.classList.add('render');
   }
