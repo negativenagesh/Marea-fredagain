@@ -44,7 +44,6 @@ import scipy.signal as ss
 import librosa
 
 ROOT = Path(__file__).resolve().parent.parent
-SHARED_TRACK = Path('/Users/subramanyadattatrayag/Downloads/Marea-fredagain/media/track.mp3')
 
 ENV_RATE = 60
 HOP_FINE = 64  # ~1.45 ms at 44.1 kHz
@@ -67,8 +66,6 @@ def media_dir() -> Path:
             return shared
     except Exception:
         pass
-    if SHARED_TRACK.exists():
-        return SHARED_TRACK.parent
     return local
 
 
