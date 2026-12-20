@@ -66,7 +66,9 @@ export const PART_ORDER = [
 
 // ---------------------------------------------------------------- assets
 /**
- * Asset manifest: src/assets/manifest.json (written by the Art Director).
+ * Asset manifests: every manifest*.json in any folder under src/assets is merged at load time.
+ * Characters art writes src/assets/characters/manifest.json; world/booth art writes
+ * src/assets/world/manifest.json. File paths inside are relative to src/assets/.
  *
  * {
  *   "characters": {
