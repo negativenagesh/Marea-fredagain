@@ -3,6 +3,7 @@ import type { Beatmap, Choreo, SceneHandle } from '../contracts/types';
 import { loadAssets } from './core/assets';
 import { createScene } from './scene/scene';
 import { initPlayer } from './ui/player';
+import { logVisit } from './ui/visit';
 import beatmap from '../data/beatmap.json';
 import choreo from '../data/choreo.json';
 
@@ -68,6 +69,7 @@ async function boot(): Promise<SceneHandle> {
     fitStage();
     const audio = document.getElementById('audio') as HTMLAudioElement;
     initPlayer(audio, beatmap as Beatmap);
+    logVisit();
     const loop = () => { draw(audio.currentTime); requestAnimationFrame(loop); };
     const t0 = params.get('t');
     if (t0 !== null) audio.currentTime = Number(t0);

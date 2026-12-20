@@ -11,6 +11,7 @@ const app = Fastify({ logger: { level: 'warn' } });
 const json = (f) => JSON.parse(readFileSync(path.join(root, 'data', f), 'utf8'));
 
 app.get('/api/health', async () => ({ ok: true, track: existsSync(trackPath(root)) }));
+app.post('/api/visit', async () => ({ ok: true, dev: true })); // logging runs on Vercel only
 app.get('/api/beatmap', async () => json('beatmap.json'));
 app.get('/api/choreo', async () => json('choreo.json'));
 app.get('/api/track', async (req, reply) => {

@@ -14,6 +14,10 @@ train crossing a viaduct through space, every movement locked to the track.
 
 `npm run server` starts the API on port 8787: `/api/health`, `/api/track`, `/api/beatmap`, `/api/choreo` and `/media/track.mp3` (range requests). The dev server proxies `/api` to it.
 
+## Deploy (Vercel) and visit logging
+
+`vercel.json` builds the static app (`npm run build` → `dist/`) plus `api/visit.js`, a serverless function that writes one row per visitor IP to Supabase (`site_visits`; the IP is stored only as an HMAC hash; repeat visits increment `visit_count`). Apply `supabase/migrations/0001_site_visits.sql` and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the Vercel project (the Supabase integration does this). The track is not deployed: visitors pick their own copy when they press play.
+
 ## Analysis
 
 `python3 -m venv .venv && .venv/bin/pip install librosa` then `npm run analyze`
