@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ scene — 10 invented locations</title>
+<style>
+  :root { --bg:#101014; --card:#191920; --ink:#f3efe6; --dim:#a39f96; --line:#2c2c36; --pick:#ffd23f; --pick2:#5ee0c1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; padding:28px 20px 120px; }
+  header { max-width:1180px; margin:0 auto 24px; }
+  h1 { font-size:26px; margin:0 0 6px; letter-spacing:-.01em; }
+  header p { margin:0; color:var(--dim); max-width:70ch; }
+  .grid { max-width:1180px; margin:0 auto; display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card.loc { border-color:var(--pick); }
+  .card.fit { box-shadow:0 0 0 2px var(--pick2) inset; }
+  .card svg { display:block; width:100%; height:auto; background:#000; }
+  .pic { position:relative; }
+  .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; }
+  .pic.has img { display:block; }
+  .bp { flex:none; width:100%; margin-top:8px; font-weight:500; color:var(--dim); }
+  .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .num { color:var(--dim); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  h2 { font-size:18px; margin:0; }
+  .tag { color:var(--dim); margin:0; }
+  dl { margin:4px 0 0; display:grid; grid-template-columns:64px 1fr; gap:4px 10px; font-size:13.5px; }
+  dt { color:var(--dim); }
+  dd { margin:0; }
+  .sw { display:flex; gap:6px; margin-top:4px; }
+  .sw i { width:22px; height:22px; border-radius:50%; border:2px solid #000; }
+  .btns { display:flex; gap:8px; margin-top:auto; padding-top:10px; }
+  button { font:inherit; font-weight:600; cursor:pointer; border-radius:9px; padding:8px 12px; border:2px solid var(--line); background:transparent; color:var(--ink); flex:1; }
+  button:hover { border-color:var(--dim); }
+  button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .loc .bl { background:var(--pick); color:#111; border-color:var(--pick); }
+  .fit .bf { background:var(--pick2); color:#111; border-color:var(--pick2); }
+  .bar { position:fixed; left:0; right:0; bottom:0; background:#0b0b0ef2; border-top:2px solid var(--line); padding:12px 20px; }
+  .bar div { max-width:1180px; margin:0 auto; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .bar span { flex:1; min-width:220px; }
+  .bar button { flex:0 0 auto; background:var(--ink); color:#111; border-color:var(--ink); }
+  .dj { transform-origin:200px 190px; animation:bob .49s ease-in-out infinite alternate; }
+  .crowd { animation:bob .49s ease-in-out infinite alternate-reverse; }
+  @keyframes bob { from { transform:translateY(0) } to { transform:translateY(3px) } }
+  @media (prefers-reduced-motion:reduce) { .dj,.crowd { animation:none } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pick a world for the DJ</h1>
+  <p>Ten invented places, each with its own outfit, lighting and crowd. Choose one location and one outfit (they can come from different cards), then copy your choice and paste it back to me.</p>
+</header>
+<main class="grid" id="grid"></main>
+<div class="bar"><div><span id="sum">Nothing selected yet.</span><button id="copy">Copy my choice</button></div></div>
+
+<script>
+const K = '#111', S = `stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const stars = (n, c='#fff') => Array.from({length:n}, (_, i) => `<circle cx="${(i*73+31)%400}" cy="${(i*41+17)%120}" r="${1+(i%3)*.6}" fill="${c}"/>`).join('');
+
+const L = [
+ { name:'Lantern Lighthouse', tag:'A booth on the gallery of a lighthouse, above a sea that glows with every kick.',
+   set:'Open deck around the lamp room; waves far below; gulls drifting past.',
+   light:'The lamp sweeps once per bar; plankton in the water flash on the kick.',
+   crowd:'Keepers, sailors and night swimmers packed on the railing.',
+   fit:'Yellow oilskin vest over a navy striped tee, rope bracelet.',
+   pal:['#0d2440','#17d3c2','#ffd23f','#f4f1e8'], jacket:'#ffd23f', tee:'#f4f1e8', stripes:'#1b3a6b',
+   bg:`<rect width="400" height="240" fill="#0d2440"/>${stars(18)}<path d="M0 150 Q100 135 200 150 T400 150 V240 H0Z" fill="#0f5c6e" ${S}/><path d="M0 170 Q100 158 200 170 T400 170" fill="none" stroke="#17d3c2" stroke-width="4"/><path d="M300 20 L400 0 V60Z" fill="#ffd23f" opacity=".35"/><rect x="286" y="14" width="28" height="30" fill="#f4f1e8" ${S}/><path d="M280 14 H320 L300 0Z" fill="#c8323c" ${S}/>` },
+ { name:'Cloud Terrace', tag:'A floating stone island drifting above an endless sunset cloud sea.',
+   set:'Mossy terrace tethered to balloons; paper kites and slow airships behind.',
+   light:'Clouds blush from peach to magenta as the energy rises; lanterns lift on the drop.',
+   crowd:'Balloon pilots and kite flyers in scarves, hair blowing sideways.',
+   fit:'Cream shearling flight jacket, goggles pushed up into the hair.',
+   pal:['#ff9a76','#ffd6a5','#7b4bb3','#f6efe0'], jacket:'#f6efe0', tee:'#e2714f', acc:'goggles',
+   bg:`<rect width="400" height="240" fill="#ff9a76"/><circle cx="310" cy="70" r="38" fill="#ffd6a5" ${S}/><path d="M0 130 Q40 105 80 125 Q120 100 170 124 Q220 104 270 126 Q330 102 400 128 V240 H0Z" fill="#fff1e0" ${S}/><ellipse cx="70" cy="50" rx="24" ry="28" fill="#7b4bb3" ${S}/><path d="M60 76 L66 92 H74 L80 76" fill="#f6efe0" ${S}/>` },
+ { name:'Moon Greenhouse', tag:'A glass dome garden on the Moon, Earth hanging in the black sky.',
+   set:'Giant ferns and fruit trees under hexagon glass; grey craters outside.',
+   light:'Grow-lamps pulse violet on the beat; leaves shiver with the bass.',
+   crowd:'Off-duty gardeners in soft suits, helmets tucked under arms.',
+   fit:'White bomber with orange mission patches, silver trousers.',
+   pal:['#0a0a12','#3a7bd5','#7bd66b','#ff7a2f'], jacket:'#f2f2f2', tee:'#ff7a2f',
+   bg:`<rect width="400" height="240" fill="#0a0a12"/>${stars(22)}<circle cx="80" cy="56" r="30" fill="#3a7bd5" ${S}/><path d="M62 48 q14 -12 26 2 q-8 12 -24 6Z" fill="#7bd66b"/><path d="M10 240 Q10 40 200 30 Q390 40 390 240" fill="#b9a8ff" fill-opacity=".14" ${S}/><path d="M200 30 V240 M105 60 L150 240 M295 60 L250 240" stroke="${K}" stroke-width="2" opacity=".6"/><path d="M40 240 Q30 150 70 130 Q60 180 76 240Z M360 240 Q372 150 330 126 Q340 180 324 240Z" fill="#7bd66b" ${S}/>` },
+ { name:'Sunken Metro', tag:'A forgotten subway platform at the bottom of a lake, still lit, still dry.',
+   set:'Tiled station behind thick glass; a train car is the booth; fish cruise past the windows.',
+   light:'Tube lights flicker down the tunnel in time; a jellyfish bloom glows in breakdowns.',
+   crowd:'Commuters who never left — briefcases down, ties loosened.',
+   fit:'Teal retro tracksuit top, zip half open, thin gold chain.',
+   pal:['#06262e','#19a7a0','#f25f5c','#e8e3d3'], jacket:'#19a7a0', tee:'#e8e3d3',
+   bg:`<rect width="400" height="240" fill="#06262e"/><rect x="0" y="30" width="400" height="110" fill="#0d4a56" ${S}/><path d="M0 85 H400 M100 30 V140 M200 30 V140 M300 30 V140" stroke="${K}" stroke-width="3"/><path d="M40 70 q16 -12 30 0 q-14 12 -30 0Z M68 70 l12 -8 v16Z" fill="#f25f5c" ${S}/><path d="M320 100 q16 -12 30 0 q-14 12 -30 0Z M348 100 l12 -8 v16Z" fill="#ffd23f" ${S}/><rect x="20" y="8" width="150" height="10" rx="5" fill="#e8e3d3" ${S}/><rect x="230" y="8" width="150" height="10" rx="5" fill="#e8e3d3" ${S}/>` },
+ { name:'Speaker Canyon', tag:'A red desert canyon where the rock has weathered into towering speaker stacks.',
+   set:'Two suns low on the horizon; dust devils; a booth carved from sandstone.',
+   light:'Stone cones thump visibly; heat haze ripples outward on each kick.',
+   crowd:'Nomads in wraps and goggles, dust kicking up from their feet.',
+   fit:'Loose sand linen shirt, rust bandana at the neck, leather cuffs.',
+   pal:['#f6c177','#d9573b','#7a2e2e','#fdf0d5'], jacket:'#fdf0d5', tee:'#f6c177', acc:'bandana',
+   bg:`<rect width="400" height="240" fill="#f6c177"/><circle cx="150" cy="80" r="26" fill="#fdf0d5" ${S}/><circle cx="210" cy="96" r="14" fill="#ff8c61" ${S}/><path d="M0 240 V60 L50 50 L80 120 L90 240Z M400 240 V50 L340 44 L318 120 L310 240Z" fill="#d9573b" ${S}/><circle cx="40" cy="100" r="18" fill="#7a2e2e" ${S}/><circle cx="40" cy="100" r="6" fill="${K}"/><circle cx="360" cy="96" r="18" fill="#7a2e2e" ${S}/><circle cx="360" cy="96" r="6" fill="${K}"/><path d="M90 160 H310 V240 H90Z" fill="#e8935a"/>` },
+ { name:'Mushroom Hollow', tag:'A forest clearing roofed by giant glowing mushrooms.',
+   set:'Mossy stump for a booth; spores drifting like slow confetti; a stream nearby.',
+   light:'Mushroom caps breathe brighter with the bass; fireflies swarm on the drop.',
+   crowd:'Hikers, foragers and a few people who clearly live here.',
+   fit:'Chunky moss-green cardigan, mustard tee, wooden bead necklace.',
+   pal:['#12261e','#ff5d8f','#7ee8a2','#e3b23c'], jacket:'#4f7a4a', tee:'#e3b23c',
+   bg:`<rect width="400" height="240" fill="#12261e"/><rect x="52" y="80" width="22" height="160" fill="#f1e9d2" ${S}/><path d="M6 90 Q62 10 120 90Z" fill="#ff5d8f" ${S}/><circle cx="46" cy="64" r="7" fill="#fff"/><circle cx="80" cy="56" r="5" fill="#fff"/><rect x="324" y="60" width="24" height="180" fill="#f1e9d2" ${S}/><path d="M268 70 Q336 -20 400 70Z" fill="#8f6bff" ${S}/><circle cx="320" cy="40" r="7" fill="#fff"/><circle cx="360" cy="46" r="5" fill="#fff"/>${stars(14,'#7ee8a2')}` },
+ { name:'Rainline Rooftop', tag:'A rooftop laundromat in a vertical city where it has rained for a hundred years.',
+   set:'Washing lines, humming dryers, stacked neon signs in an invented alphabet.',
+   light:'Signs strobe on the snare; puddles ripple in rings on the kick.',
+   crowd:'Neighbours in slippers and umbrellas, laundry baskets abandoned.',
+   fit:'Clear rain mac over a coral hoodie, hood up on the breakdowns.',
+   pal:['#141126','#ff4d6d','#41d3ff','#f2e9ff'], jacket:'#bfe9ff', tee:'#ff4d6d', acc:'hood',
+   bg:`<rect width="400" height="240" fill="#141126"/><rect x="10" y="20" width="70" height="220" fill="#231d44" ${S}/><rect x="300" y="0" width="90" height="240" fill="#231d44" ${S}/><rect x="22" y="40" width="46" height="18" fill="#ff4d6d" ${S}/><rect x="316" y="30" width="20" height="70" fill="#41d3ff" ${S}/><rect x="346" y="56" width="30" height="16" fill="#ffd23f" ${S}/><path d="M80 74 Q200 96 300 70" fill="none" stroke="${K}" stroke-width="3"/><rect x="120" y="80" width="22" height="28" fill="#f2e9ff" ${S}/><rect x="158" y="86" width="26" height="22" fill="#41d3ff" ${S}/><rect x="226" y="84" width="20" height="30" fill="#ff4d6d" ${S}/>${Array.from({length:16},(_,i)=>`<path d="M${i*26+8} ${(i*37)%100} l-5 16" stroke="#8fa8ff" stroke-width="2"/>`).join('')}` },
+ { name:'Aurora Ice Cave', tag:'The mouth of a blue glacier cave, the aurora rolling overhead.',
+   set:'Booth cut from clear ice with lights frozen inside; snow drifting in.',
+   light:'Aurora ribbons bend and change colour with the filter sweep.',
+   crowd:'Climbers and sled drivers in puffers, breath clouds on every shout.',
+   fit:'Red puffer vest over a grey knit, orange beanie.',
+   pal:['#0b1d3a','#5ef2c0','#b06cff','#e9f6ff'], jacket:'#e63946', tee:'#9aa5b1', acc:'beanie',
+   bg:`<rect width="400" height="240" fill="#0b1d3a"/>${stars(14)}<path d="M0 60 Q100 10 200 50 T400 30" fill="none" stroke="#5ef2c0" stroke-width="14" opacity=".8"/><path d="M0 84 Q120 40 220 76 T400 60" fill="none" stroke="#b06cff" stroke-width="10" opacity=".7"/><path d="M0 240 V70 L40 120 L70 60 L100 150 V240Z M400 240 V60 L362 124 L334 70 L300 150 V240Z" fill="#9fd8ff" ${S}/><path d="M100 170 H300 V240 H100Z" fill="#e9f6ff"/>` },
+ { name:'Night Market Barge', tag:'A wooden barge drifting down a river of floating lanterns.',
+   set:'Food stalls steaming at both ends; bridges passing overhead; reflections everywhere.',
+   light:'Lantern strings chase along the beat; the whole river brightens on the drop.',
+   crowd:'Stallholders dancing with ladles, kids on shoulders, an old couple waltzing.',
+   fit:'Open short-sleeve shirt in a bold wave print, white vest, jade pendant.',
+   pal:['#1a1030','#ff7b00','#ffd23f','#2ec4b6'], jacket:'#2ec4b6', tee:'#ffffff',
+   bg:`<rect width="400" height="240" fill="#1a1030"/><path d="M0 110 H400 V240 H0Z" fill="#2a1b55"/><path d="M0 40 Q200 80 400 40" fill="none" stroke="${K}" stroke-width="3"/>${[30,90,150,250,310,370].map((x,i)=>`<rect x="${x-9}" y="${48+Math.abs(200-x)*-.09+18}" width="18" height="24" rx="6" fill="${i%2?'#ffd23f':'#ff7b00'}" ${S}/>`).join('')}${[40,120,290,360].map(x=>`<ellipse cx="${x}" cy="150" rx="10" ry="5" fill="#ffd23f" opacity=".8"/>`).join('')}<path d="M0 100 Q60 70 120 100" fill="none" stroke="#6b4fd8" stroke-width="10"/><path d="M280 100 Q340 70 400 100" fill="none" stroke="#6b4fd8" stroke-width="10"/>` },
+ { name:'Starline Sleeper', tag:'The roof of a night train crossing a viaduct through open space.',
+   set:'Carriage roof as dancefloor; planets sliding by; steam trailing into stars.',
+   light:'Carriage windows light up in sequence like a step sequencer.',
+   crowd:'Passengers in pyjamas and overcoats who climbed up through the hatch.',
+   fit:'Navy conductor coat with brass buttons, long striped scarf streaming behind.',
+   pal:['#070b1f','#f2c14e','#e4572e','#a8dadc'], jacket:'#1d2d5c', tee:'#f2c14e', acc:'scarf',
+   bg:`<rect width="400" height="240" fill="#070b1f"/>${stars(30)}<circle cx="330" cy="60" r="30" fill="#e4572e" ${S}/><ellipse cx="330" cy="60" rx="48" ry="9" fill="none" stroke="#f2c14e" stroke-width="4"/><circle cx="60" cy="40" r="12" fill="#a8dadc" ${S}/><rect x="0" y="150" width="400" height="90" fill="#2b3a67" ${S}/>${[20,80,290,350].map(x=>`<rect x="${x}" y="166" width="34" height="22" rx="4" fill="#f2c14e" ${S}/>`).join('')}<path d="M0 120 q30 -20 60 0 q30 -18 50 4" fill="none" stroke="#a8dadc" stroke-width="8" opacity=".5"/>` }
+];
+
+function crowd(p) {
+  const xs = [28, 78, 122, 286, 330, 376], sk = ['#c98e6b','#f1c7a3','#8a5a3c','#e8b48f','#6f4630','#f3d2b3'];
+  return `<g class="crowd">` + xs.map((x, i) => `<path d="M${x-22} 240 Q${x-22} ${172+i%2*6} ${x} ${170+i%2*6} Q${x+22} ${172+i%2*6} ${x+22} 240Z" fill="${p[(i+1)%4]}" ${S}/><circle cx="${x}" cy="${152+i%2*6}" r="15" fill="${sk[i]}" ${S}/><path d="M${x-15} ${150+i%2*6} q15 -24 30 0" fill="${i%3?'#2a1c14':'#d9a441'}" ${S}/>`).join('') + `</g>`;
+}
+function dj(l) {
+  const sk = '#f1c7a3', a = l.acc;
+  return `<g class="dj">
+  ${a==='scarf' ? `<path d="M214 132 q50 -8 96 -30 l4 14 q-48 24 -96 30Z" fill="#e4572e" ${S}/>` : ''}
+  <path d="M158 200 Q158 130 200 128 Q242 130 242 200Z" fill="${l.tee}" ${S}/>
+  ${l.stripes ? [150,164,178].map(y=>`<path d="M176 ${y} H224" stroke="${l.stripes}" stroke-width="5"/>`).join('') : ''}
+  <path d="M158 200 Q156 132 186 129 L182 200Z M242 200 Q244 132 214 129 L218 200Z" fill="${l.jacket}" ${S}/>
+  <path d="M164 146 L146 178 L180 196" fill="none" stroke="${K}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 146 L146 178 L180 196" fill="none" stroke="${sk}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 146 L256 176 L224 196" fill="none" stroke="${K}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 146 L256 176 L224 196" fill="none" stroke="${sk}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  ${a==='hood' ? `<path d="M170 120 Q168 62 200 62 Q232 62 230 120Z" fill="${l.tee}" ${S}/>` : ''}
+  <rect x="192" y="116" width="16" height="16" fill="${sk}" ${S}/>
+  ${a==='bandana' ? `<path d="M182 126 H218 L200 146Z" fill="#b5452c" ${S}/>` : ''}
+  ${a==='scarf' ? `<rect x="180" y="122" width="40" height="12" rx="5" fill="#e4572e" ${S}/>` : ''}
+  <ellipse cx="200" cy="98" rx="21" ry="25" fill="${sk}" ${S}/>
+  <path d="M179 92 Q178 68 200 68 Q222 68 221 92 Q210 80 200 82 Q190 80 179 92Z" fill="#e6c36a" ${S}/>
+  ${a==='beanie' ? `<path d="M178 88 Q178 60 200 60 Q222 60 222 88Z" fill="#ff7a2f" ${S}/><rect x="176" y="82" width="48" height="9" rx="4" fill="#ffb07a" ${S}/>` : ''}
+  <path d="M176 98 Q174 62 200 62 Q226 62 224 98" fill="none" stroke="#222" stroke-width="6"/>
+  <rect x="170" y="90" width="11" height="20" rx="5" fill="#222" ${S}/><rect x="219" y="90" width="11" height="20" rx="5" fill="#222" ${S}/>
+  ${a==='goggles' ? `<rect x="184" y="72" width="14" height="10" rx="4" fill="#a8dadc" ${S}/><rect x="202" y="72" width="14" height="10" rx="4" fill="#a8dadc" ${S}/>` : ''}
+  <path d="M188 100 q4 3 8 0 M204 100 q4 3 8 0 M194 112 q6 4 12 0" fill="none" stroke="${K}" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <rect x="84" y="192" width="232" height="48" rx="6" fill="#1b1b22" ${S}/>
+  <circle cx="122" cy="214" r="16" fill="#2c2c36" ${S}/><circle cx="122" cy="214" r="5" fill="${l.pal[1]}"/>
+  <circle cx="278" cy="214" r="16" fill="#2c2c36" ${S}/><circle cx="278" cy="214" r="5" fill="${l.pal[1]}"/>
+  ${[176,188,200,212,224].map((x,i)=>`<rect x="${x-3}" y="${204+i%2*6}" width="6" height="14" rx="2" fill="${l.pal[2]}" stroke="${K}" stroke-width="1.5"/>`).join('')}`;
+}
+
+let pickL = null, pickF = null;
+const grid = document.getElementById('grid'), sum = document.getElementById('sum');
+L.forEach((l, i) => {
+  const c = document.createElement('article');
+  c.className = 'card';
+  const n = String(i+1).padStart(2, '0');
+  c.innerHTML = `<div class="pic"><svg viewBox="0 0 400 240" role="img" aria-label="${l.name} scene preview">${l.bg}${crowd(l.pal)}${dj(l)}</svg><img src="images/${n}.png" alt="${l.name} illustration" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></div>
+  <div class="body"><div class="num">Option ${i+1}</div><h2>${l.name}</h2><p class="tag">${l.tag}</p>
+  <dl><dt>Setting</dt><dd>${l.set}</dd><dt>Lights</dt><dd>${l.light}</dd><dt>Crowd</dt><dd>${l.crowd}</dd><dt>Outfit</dt><dd>${l.fit}</dd></dl>
+  <div class="sw">${l.pal.map(p=>`<i style="background:${p}"></i>`).join('')}</div>
+  <div class="btns"><button class="bl">Use this location</button><button class="bf">Use this outfit</button></div><button class="bp">Copy image prompt (save result as images/${n}.png)</button></div>`;
+  c.querySelector('.bp').onclick = async e => {
+    const t = `Flat 2D cartoon illustration, bold clean black outlines, two-tone cel shading, saturated flat colours, slight fisheye wide-angle view from just in front of a DJ booth, 16:9. Centre: an original character, a young male DJ with short cropped blonde hair and light stubble, black over-ear headphones, eyes cast down in concentration, one hand twisting a mixer knob and the other on a fader, wearing: ${l.fit} Foreground: two generic DJ decks, a four-channel mixer, a small sampler and tangled cables, with no brand logos and no readable text. Behind him: a tight, lively crowd of diverse friends dancing close to the booth — ${l.crowd} Setting: ${l.name}. ${l.tag} ${l.set} Lighting: ${l.light} Colour palette: ${l.pal.join(', ')}. Match the line weight, shading and colouring style of the attached reference image.`;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = 'Prompt copied'; } catch { prompt('Copy this:', t); }
+  };
+  c.querySelector('.bl').onclick = () => { pickL = i; render(); };
+  c.querySelector('.bf').onclick = () => { pickF = i; render(); };
+  grid.appendChild(c);
+});
+function text() {
+  if (pickL === null && pickF === null) return '';
+  const a = pickL !== null ? `Location ${pickL+1} — ${L[pickL].name}` : 'Location: not chosen';
+  const b = pickF !== null ? `Outfit ${pickF+1} — ${L[pickF].fit}` : 'Outfit: not chosen';
+  return `${a}. ${b}`;
+}
+function render() {
+  [...grid.children].forEach((c, i) => { c.classList.toggle('loc', i === pickL); c.classList.toggle('fit', i === pickF); });
+  sum.textContent = text() || 'Nothing selected yet.';
+}
+document.getElementById('copy').onclick = async e => {
+  const t = text(); if (!t) return;
+  try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch { prompt('Copy this:', t); }
+  setTimeout(() => e.target.textContent = 'Copy my choice', 1500);
+};
+</script>
+</body>
+</html>
