@@ -3,7 +3,8 @@ import { BONES, PART_ORDER } from '../../contracts/rig-spec';
 
 /** All SVGs under src/assets, keyed by path relative to src/assets (e.g. "dj/chest.svg"). */
 const svgUrls = import.meta.glob('../assets/**/*.svg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const manifests = import.meta.glob('../assets/manifest.json', { eager: true, import: 'default' }) as Record<string, Manifest>;
+// Every manifest*.json under src/assets is merged (characters/props/world/booth keys combined).
+const manifests = import.meta.glob('../assets/**/manifest*.json', { eager: true, import: 'default' }) as Record<string, Partial<Manifest>>;
 
 export interface PartDef { file: string; pivot: [number, number]; offset?: [number, number]; length?: number; travel?: number; position?: [number, number] }
 export interface CharacterDef { scale?: number; rootPosition: [number, number]; parts: Record<string, PartDef> }
@@ -23,7 +24,13 @@ export interface AssetLib {
 const EMPTY_MANIFEST: Manifest = { characters: {} };
 
 export async function loadAssets(): Promise<AssetLib> {
-  const manifest = Object.values(manifests)[0] ?? EMPTY_MANIFEST;
+  const manifest: Manifest = { ...EMPTY_MANIFEST, characters: {} };
+  for (const m of Object.values(manifests)) {
+    Object.assign(manifest.characters, m.characters ?? {});
+    if (m.props) manifest.props = { ...(manifest.props ?? {}), ...m.props };
+    if (m.world) manifest.world = { ...(manifest.world ?? {}), ...m.world };
+    if (m.booth) manifest.booth = { base: m.booth.base ?? manifest.booth?.base, parts: { ...(manifest.booth?.parts ?? {}), ...m.booth.parts } };
+  }
   const byFile: Record<string, Texture> = {};
   await Promise.all(
     Object.entries(svgUrls).map(async ([key, url]) => {
