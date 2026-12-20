@@ -30,6 +30,10 @@ function mediaPlugin() {
 
 export default defineConfig({
   plugins: [mediaPlugin()],
-  server: { port: Number(process.env.PORT) || 5173, strictPort: false },
+  server: {
+    port: Number(process.env.PORT) || 5173, strictPort: false,
+    // backend (npm run server) answers /api; /media falls back to the plugin above when it is not running
+    proxy: { '/api': { target: `http://localhost:${Number(process.env.API_PORT) || 8787}`, changeOrigin: true } },
+  },
   build: { target: 'es2022' },
 });
