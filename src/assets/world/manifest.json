@@ -1,0 +1,1983 @@
+{
+ "world": {
+  "sky": {
+   "file": "world/sky.png",
+   "layer": "sky",
+   "position": [
+    -340,
+    -420
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 1,
+   "parallax": 0,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    2600,
+    1710
+   ],
+   "z": 0
+  },
+  "stars_far": {
+   "file": "world/stars_far.png",
+   "layer": "starsFar",
+   "position": [
+    -340,
+    -420
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.6667,
+   "parallax": 0.02,
+   "tile": true,
+   "blend": "normal",
+   "size": [
+    3900,
+    2010
+   ],
+   "z": 0
+  },
+  "planet_glow": {
+   "file": "world/planet_glow.png",
+   "layer": "planets",
+   "position": [
+    1500,
+    190
+   ],
+   "pivot": [
+    260,
+    260
+   ],
+   "scale": 2,
+   "parallax": 0.08,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    520,
+    520
+   ],
+   "z": 0,
+   "tint": "#5a6cff",
+   "alpha": 0.55
+  },
+  "ring_back": {
+   "file": "world/ring_back.png",
+   "layer": "planets",
+   "position": [
+    1500,
+    190
+   ],
+   "pivot": [
+    845,
+    308
+   ],
+   "scale": 0.5,
+   "parallax": 0.08,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    1689,
+    566
+   ],
+   "z": 1
+  },
+  "planet": {
+   "file": "world/planet.png",
+   "layer": "planets",
+   "position": [
+    1500,
+    190
+   ],
+   "pivot": [
+    424,
+    424
+   ],
+   "scale": 0.5,
+   "parallax": 0.08,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    848,
+    848
+   ],
+   "z": 2
+  },
+  "ring_front": {
+   "file": "world/ring_front.png",
+   "layer": "planets",
+   "position": [
+    1500,
+    190
+   ],
+   "pivot": [
+    844,
+    258
+   ],
+   "scale": 0.5,
+   "parallax": 0.08,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    1689,
+    566
+   ],
+   "z": 3
+  },
+  "moon_a": {
+   "file": "world/moon_a.png",
+   "layer": "planets",
+   "position": [
+    120,
+    140
+   ],
+   "pivot": [
+    65,
+    65
+   ],
+   "scale": 0.5,
+   "parallax": 0.05,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    130,
+    130
+   ],
+   "z": 4
+  },
+  "moon_b": {
+   "file": "world/moon_b.png",
+   "layer": "planets",
+   "position": [
+    640,
+    236
+   ],
+   "pivot": [
+    31,
+    31
+   ],
+   "scale": 0.5,
+   "parallax": 0.04,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    62,
+    62
+   ],
+   "z": 5
+  },
+  "stars_near": {
+   "file": "world/stars_near.png",
+   "layer": "starsNear",
+   "position": [
+    -340,
+    -420
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.6667,
+   "parallax": 0.06,
+   "tile": true,
+   "blend": "normal",
+   "size": [
+    3900,
+    2010
+   ],
+   "z": 0
+  },
+  "steam_0": {
+   "file": "world/steam_0.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    307,
+    160
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    632,
+    295
+   ],
+   "z": 0,
+   "group": "steam",
+   "sprite": true
+  },
+  "steam_1": {
+   "file": "world/steam_1.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    270,
+    147
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    526,
+    266
+   ],
+   "z": 1,
+   "group": "steam",
+   "sprite": true
+  },
+  "steam_2": {
+   "file": "world/steam_2.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    350,
+    175
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    709,
+    343
+   ],
+   "z": 2,
+   "group": "steam",
+   "sprite": true
+  },
+  "steam_3": {
+   "file": "world/steam_3.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    199,
+    136
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    399,
+    238
+   ],
+   "z": 3,
+   "group": "steam",
+   "sprite": true
+  },
+  "steam_4": {
+   "file": "world/steam_4.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    285,
+    182
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    546,
+    334
+   ],
+   "z": 4,
+   "group": "steam",
+   "sprite": true
+  },
+  "steam_5": {
+   "file": "world/steam_5.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    244,
+    125
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    483,
+    236
+   ],
+   "z": 5,
+   "group": "steam",
+   "sprite": true
+  },
+  "steam_wisp_0": {
+   "file": "world/steam_wisp_0.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    163,
+    73
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    296,
+    155
+   ],
+   "z": 10,
+   "group": "steam",
+   "sprite": true
+  },
+  "steam_wisp_1": {
+   "file": "world/steam_wisp_1.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    135,
+    41
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    232,
+    110
+   ],
+   "z": 11,
+   "group": "steam",
+   "sprite": true
+  },
+  "steam_wisp_2": {
+   "file": "world/steam_wisp_2.png",
+   "layer": "steam",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    196,
+    79
+   ],
+   "scale": 0.5,
+   "parallax": 0.5,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    387,
+    139
+   ],
+   "z": 12,
+   "group": "steam",
+   "sprite": true
+  },
+  "viaduct": {
+   "file": "world/viaduct.png",
+   "layer": "viaduct",
+   "position": [
+    -340,
+    280
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.7692,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3822,
+    793
+   ],
+   "z": 0,
+   "group": "viaduct",
+   "frame": 0,
+   "frames": 8,
+   "visible": true
+  },
+  "viaduct_f1": {
+   "file": "world/viaduct_f1.png",
+   "layer": "viaduct",
+   "position": [
+    -340,
+    280
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.7692,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3822,
+    793
+   ],
+   "z": 1,
+   "group": "viaduct",
+   "frame": 1,
+   "frames": 8,
+   "visible": false
+  },
+  "viaduct_f2": {
+   "file": "world/viaduct_f2.png",
+   "layer": "viaduct",
+   "position": [
+    -340,
+    280
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.7692,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3822,
+    793
+   ],
+   "z": 2,
+   "group": "viaduct",
+   "frame": 2,
+   "frames": 8,
+   "visible": false
+  },
+  "viaduct_f3": {
+   "file": "world/viaduct_f3.png",
+   "layer": "viaduct",
+   "position": [
+    -340,
+    280
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.7692,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3822,
+    793
+   ],
+   "z": 3,
+   "group": "viaduct",
+   "frame": 3,
+   "frames": 8,
+   "visible": false
+  },
+  "viaduct_f4": {
+   "file": "world/viaduct_f4.png",
+   "layer": "viaduct",
+   "position": [
+    -340,
+    280
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.7692,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3822,
+    793
+   ],
+   "z": 4,
+   "group": "viaduct",
+   "frame": 4,
+   "frames": 8,
+   "visible": false
+  },
+  "viaduct_f5": {
+   "file": "world/viaduct_f5.png",
+   "layer": "viaduct",
+   "position": [
+    -340,
+    280
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.7692,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3822,
+    793
+   ],
+   "z": 5,
+   "group": "viaduct",
+   "frame": 5,
+   "frames": 8,
+   "visible": false
+  },
+  "viaduct_f6": {
+   "file": "world/viaduct_f6.png",
+   "layer": "viaduct",
+   "position": [
+    -340,
+    280
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.7692,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3822,
+    793
+   ],
+   "z": 6,
+   "group": "viaduct",
+   "frame": 6,
+   "frames": 8,
+   "visible": false
+  },
+  "viaduct_f7": {
+   "file": "world/viaduct_f7.png",
+   "layer": "viaduct",
+   "position": [
+    -340,
+    280
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.7692,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3822,
+    793
+   ],
+   "z": 7,
+   "group": "viaduct",
+   "frame": 7,
+   "frames": 8,
+   "visible": false
+  },
+  "train_far": {
+   "file": "world/train_far.png",
+   "layer": "train",
+   "position": [
+    525,
+    305.56
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.5556,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3735,
+    344
+   ],
+   "z": 0
+  },
+  "win_00": {
+   "file": "world/win_00.png",
+   "layer": "train",
+   "position": [
+    727.17,
+    323.61
+   ],
+   "pivot": [
+    31.34,
+    23.22
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    63,
+    47
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 0
+  },
+  "win_01": {
+   "file": "world/win_01.png",
+   "layer": "train",
+   "position": [
+    748.27,
+    324.29
+   ],
+   "pivot": [
+    32.54,
+    23.58
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    66,
+    47
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 1
+  },
+  "win_02": {
+   "file": "world/win_02.png",
+   "layer": "train",
+   "position": [
+    788.57,
+    325.6
+   ],
+   "pivot": [
+    36.13,
+    25.2
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    73,
+    51
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 2
+  },
+  "win_03": {
+   "file": "world/win_03.png",
+   "layer": "train",
+   "position": [
+    814.25,
+    326.44
+   ],
+   "pivot": [
+    38.5,
+    26.89
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    78,
+    54
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 3
+  },
+  "win_04": {
+   "file": "world/win_04.png",
+   "layer": "train",
+   "position": [
+    863.86,
+    328.09
+   ],
+   "pivot": [
+    43.72,
+    29.19
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    87,
+    59
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 4
+  },
+  "win_05": {
+   "file": "world/win_05.png",
+   "layer": "train",
+   "position": [
+    895.88,
+    329.17
+   ],
+   "pivot": [
+    46.77,
+    30.34
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    95,
+    61
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 5
+  },
+  "win_06": {
+   "file": "world/win_06.png",
+   "layer": "train",
+   "position": [
+    958.66,
+    331.32
+   ],
+   "pivot": [
+    53.32,
+    32.63
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    108,
+    66
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 6
+  },
+  "win_07": {
+   "file": "world/win_07.png",
+   "layer": "train",
+   "position": [
+    999.84,
+    332.74
+   ],
+   "pivot": [
+    57.68,
+    35.49
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    117,
+    71
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 7
+  },
+  "win_08": {
+   "file": "world/win_08.png",
+   "layer": "train",
+   "position": [
+    1064.9,
+    335.03
+   ],
+   "pivot": [
+    31.81,
+    35.05
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    64,
+    70
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 8
+  },
+  "win_09": {
+   "file": "world/win_09.png",
+   "layer": "train",
+   "position": [
+    1081.93,
+    335.63
+   ],
+   "pivot": [
+    33.86,
+    36.26
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    67,
+    73
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 9
+  },
+  "win_10": {
+   "file": "world/win_10.png",
+   "layer": "train",
+   "position": [
+    1099.6,
+    336.26
+   ],
+   "pivot": [
+    34.21,
+    37.52
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    68,
+    75
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 10
+  },
+  "win_11": {
+   "file": "world/win_11.png",
+   "layer": "train",
+   "position": [
+    1117.97,
+    336.92
+   ],
+   "pivot": [
+    34.93,
+    37.83
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    70,
+    76
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 11
+  },
+  "win_12": {
+   "file": "world/win_12.png",
+   "layer": "train",
+   "position": [
+    1137.06,
+    337.6
+   ],
+   "pivot": [
+    36.12,
+    39.21
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    72,
+    77
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 12
+  },
+  "win_13": {
+   "file": "world/win_13.png",
+   "layer": "train",
+   "position": [
+    1156.94,
+    338.32
+   ],
+   "pivot": [
+    35.87,
+    39.64
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    72,
+    79
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 13
+  },
+  "win_14": {
+   "file": "world/win_14.png",
+   "layer": "train",
+   "position": [
+    1226.45,
+    340.85
+   ],
+   "pivot": [
+    40.91,
+    43.71
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    82,
+    86
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 14
+  },
+  "win_15": {
+   "file": "world/win_15.png",
+   "layer": "train",
+   "position": [
+    1250.21,
+    341.73
+   ],
+   "pivot": [
+    41.41,
+    44.46
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    83,
+    89
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 15
+  },
+  "win_16": {
+   "file": "world/win_16.png",
+   "layer": "train",
+   "position": [
+    1275.06,
+    342.65
+   ],
+   "pivot": [
+    43.12,
+    45.3
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    86,
+    91
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 16
+  },
+  "win_17": {
+   "file": "world/win_17.png",
+   "layer": "train",
+   "position": [
+    1301.09,
+    343.62
+   ],
+   "pivot": [
+    46.18,
+    47.23
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    92,
+    94
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 17
+  },
+  "win_18": {
+   "file": "world/win_18.png",
+   "layer": "train",
+   "position": [
+    1328.39,
+    344.64
+   ],
+   "pivot": [
+    46.78,
+    48.27
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    94,
+    96
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 18
+  },
+  "win_19": {
+   "file": "world/win_19.png",
+   "layer": "train",
+   "position": [
+    1357.05,
+    345.71
+   ],
+   "pivot": [
+    49.11,
+    49.43
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    98,
+    99
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 19
+  },
+  "win_20": {
+   "file": "world/win_20.png",
+   "layer": "train",
+   "position": [
+    1459.43,
+    349.61
+   ],
+   "pivot": [
+    54.86,
+    55.22
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    110,
+    110
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 20
+  },
+  "win_21": {
+   "file": "world/win_21.png",
+   "layer": "train",
+   "position": [
+    1495.19,
+    350.99
+   ],
+   "pivot": [
+    57.39,
+    55.98
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    114,
+    112
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 21
+  },
+  "win_22": {
+   "file": "world/win_22.png",
+   "layer": "train",
+   "position": [
+    1533.05,
+    352.46
+   ],
+   "pivot": [
+    60.1,
+    58.91
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    120,
+    118
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 22
+  },
+  "win_23": {
+   "file": "world/win_23.png",
+   "layer": "train",
+   "position": [
+    1573.19,
+    354.02
+   ],
+   "pivot": [
+    62.39,
+    61.05
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    126,
+    122
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 23
+  },
+  "win_24": {
+   "file": "world/win_24.png",
+   "layer": "train",
+   "position": [
+    1615.85,
+    355.7
+   ],
+   "pivot": [
+    64.71,
+    62.4
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    130,
+    124
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 24
+  },
+  "win_25": {
+   "file": "world/win_25.png",
+   "layer": "train",
+   "position": [
+    1661.28,
+    357.5
+   ],
+   "pivot": [
+    68.56,
+    65.99
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    137,
+    132
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 25
+  },
+  "win_26": {
+   "file": "world/win_26.png",
+   "layer": "train",
+   "position": [
+    1829.09,
+    364.24
+   ],
+   "pivot": [
+    80.18,
+    74.49
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    162,
+    149
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 26
+  },
+  "win_27": {
+   "file": "world/win_27.png",
+   "layer": "train",
+   "position": [
+    1889.87,
+    366.73
+   ],
+   "pivot": [
+    86.74,
+    77.45
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    174,
+    155
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 27
+  },
+  "win_28": {
+   "file": "world/win_28.png",
+   "layer": "train",
+   "position": [
+    1955.51,
+    369.43
+   ],
+   "pivot": [
+    92.02,
+    81.86
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    184,
+    164
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 28
+  },
+  "win_29": {
+   "file": "world/win_29.png",
+   "layer": "train",
+   "position": [
+    2026.63,
+    372.39
+   ],
+   "pivot": [
+    99.26,
+    84.78
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    198,
+    170
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 29
+  },
+  "win_30": {
+   "file": "world/win_30.png",
+   "layer": "train",
+   "position": [
+    2103.98,
+    375.64
+   ],
+   "pivot": [
+    105.97,
+    89.27
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    212,
+    179
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 30
+  },
+  "win_31": {
+   "file": "world/win_31.png",
+   "layer": "train",
+   "position": [
+    2188.46,
+    379.22
+   ],
+   "pivot": [
+    112.93,
+    94.44
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    226,
+    190
+   ],
+   "z": 1,
+   "group": "win",
+   "step": 31
+  },
+  "tail_lamp": {
+   "file": "world/tail_lamp.png",
+   "layer": "train",
+   "position": [
+    526.86,
+    322.68
+   ],
+   "pivot": [
+    37.71,
+    37.35
+   ],
+   "scale": 0.5,
+   "parallax": 0.25,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    72,
+    72
+   ],
+   "z": 2
+  },
+  "roof": {
+   "file": "world/roof.png",
+   "layer": "train",
+   "position": [
+    -340,
+    530
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.6667,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    3900,
+    1140
+   ],
+   "z": 10
+  },
+  "hatch": {
+   "file": "world/hatch.png",
+   "layer": "train",
+   "position": [
+    200,
+    502.5
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    559,
+    330
+   ],
+   "z": 11
+  },
+  "hatch_glow": {
+   "file": "world/hatch_glow.png",
+   "layer": "train",
+   "position": [
+    331.43,
+    645
+   ],
+   "pivot": [
+    160.21,
+    180
+   ],
+   "scale": 2,
+   "parallax": 1,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    320,
+    320
+   ],
+   "z": 12
+  },
+  "canopy_L": {
+   "file": "world/canopy_L.png",
+   "layer": "train",
+   "position": [
+    -94,
+    -245.5
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    2108,
+    2053
+   ],
+   "z": 20
+  },
+  "canopy_R": {
+   "file": "world/canopy_R.png",
+   "layer": "train",
+   "position": [
+    960,
+    -245.5
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    2108,
+    2053
+   ],
+   "z": 20
+  },
+  "tube_0_body": {
+   "file": "world/tube_0_body.png",
+   "layer": "train",
+   "position": [
+    250,
+    72
+   ],
+   "pivot": [
+    43,
+    5
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    86,
+    666
+   ],
+   "z": 30,
+   "group": "tube",
+   "tube": 0,
+   "kind": "ember"
+  },
+  "tube_1_body": {
+   "file": "world/tube_1_body.png",
+   "layer": "train",
+   "position": [
+    560,
+    60
+   ],
+   "pivot": [
+    43,
+    5
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    86,
+    666
+   ],
+   "z": 31,
+   "group": "tube",
+   "tube": 1,
+   "kind": "ember"
+  },
+  "tube_2_body": {
+   "file": "world/tube_2_body.png",
+   "layer": "train",
+   "position": [
+    1180,
+    78
+   ],
+   "pivot": [
+    43,
+    5
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    86,
+    654
+   ],
+   "z": 32,
+   "group": "tube",
+   "tube": 2,
+   "kind": "ember"
+  },
+  "tube_3_body": {
+   "file": "world/tube_3_body.png",
+   "layer": "train",
+   "position": [
+    1420,
+    60
+   ],
+   "pivot": [
+    43,
+    5
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    86,
+    658
+   ],
+   "z": 33,
+   "group": "tube",
+   "tube": 3,
+   "kind": "ember"
+  },
+  "tube_4_body": {
+   "file": "world/tube_4_body.png",
+   "layer": "train",
+   "position": [
+    1700,
+    70
+   ],
+   "pivot": [
+    43,
+    5
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    86,
+    670
+   ],
+   "z": 34,
+   "group": "tube",
+   "tube": 4,
+   "kind": "ember"
+  },
+  "tube_5_body": {
+   "file": "world/tube_5_body.png",
+   "layer": "train",
+   "position": [
+    1820,
+    96
+   ],
+   "pivot": [
+    43,
+    5
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    86,
+    610
+   ],
+   "z": 35,
+   "group": "tube",
+   "tube": 5,
+   "kind": "ice"
+  },
+  "tube_0_core": {
+   "file": "world/tube_0_core.png",
+   "layer": "train",
+   "position": [
+    250,
+    72
+   ],
+   "pivot": [
+    39,
+    -12
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    78,
+    632
+   ],
+   "z": 40,
+   "group": "tube",
+   "tube": 0,
+   "kind": "ember"
+  },
+  "tube_1_core": {
+   "file": "world/tube_1_core.png",
+   "layer": "train",
+   "position": [
+    560,
+    60
+   ],
+   "pivot": [
+    39,
+    -12
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    78,
+    632
+   ],
+   "z": 41,
+   "group": "tube",
+   "tube": 1,
+   "kind": "ember"
+  },
+  "tube_2_core": {
+   "file": "world/tube_2_core.png",
+   "layer": "train",
+   "position": [
+    1180,
+    78
+   ],
+   "pivot": [
+    39,
+    -13
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    78,
+    618
+   ],
+   "z": 42,
+   "group": "tube",
+   "tube": 2,
+   "kind": "ember"
+  },
+  "tube_3_core": {
+   "file": "world/tube_3_core.png",
+   "layer": "train",
+   "position": [
+    1420,
+    60
+   ],
+   "pivot": [
+    39,
+    -12
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    78,
+    624
+   ],
+   "z": 43,
+   "group": "tube",
+   "tube": 3,
+   "kind": "ember"
+  },
+  "tube_4_core": {
+   "file": "world/tube_4_core.png",
+   "layer": "train",
+   "position": [
+    1700,
+    70
+   ],
+   "pivot": [
+    39,
+    -12
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    78,
+    636
+   ],
+   "z": 44,
+   "group": "tube",
+   "tube": 4,
+   "kind": "ember"
+  },
+  "tube_5_core": {
+   "file": "world/tube_5_core.png",
+   "layer": "train",
+   "position": [
+    1820,
+    96
+   ],
+   "pivot": [
+    39,
+    -12
+   ],
+   "scale": 0.5,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    78,
+    576
+   ],
+   "z": 45,
+   "group": "tube",
+   "tube": 5,
+   "kind": "ice"
+  },
+  "tube_0_glow": {
+   "file": "world/tube_0_glow.png",
+   "layer": "train",
+   "position": [
+    250,
+    236
+   ],
+   "pivot": [
+    150,
+    207
+   ],
+   "scale": 2,
+   "parallax": 1,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    300,
+    414
+   ],
+   "z": 50,
+   "group": "tube",
+   "tube": 0,
+   "kind": "ember"
+  },
+  "tube_1_glow": {
+   "file": "world/tube_1_glow.png",
+   "layer": "train",
+   "position": [
+    560,
+    224
+   ],
+   "pivot": [
+    150,
+    207
+   ],
+   "scale": 2,
+   "parallax": 1,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    300,
+    414
+   ],
+   "z": 51,
+   "group": "tube",
+   "tube": 1,
+   "kind": "ember"
+  },
+  "tube_2_glow": {
+   "file": "world/tube_2_glow.png",
+   "layer": "train",
+   "position": [
+    1180,
+    239
+   ],
+   "pivot": [
+    150,
+    205.5
+   ],
+   "scale": 2,
+   "parallax": 1,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    300,
+    411
+   ],
+   "z": 52,
+   "group": "tube",
+   "tube": 2,
+   "kind": "ember"
+  },
+  "tube_3_glow": {
+   "file": "world/tube_3_glow.png",
+   "layer": "train",
+   "position": [
+    1420,
+    222
+   ],
+   "pivot": [
+    150,
+    206
+   ],
+   "scale": 2,
+   "parallax": 1,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    300,
+    412
+   ],
+   "z": 53,
+   "group": "tube",
+   "tube": 3,
+   "kind": "ember"
+  },
+  "tube_4_glow": {
+   "file": "world/tube_4_glow.png",
+   "layer": "train",
+   "position": [
+    1700,
+    235
+   ],
+   "pivot": [
+    150,
+    207.5
+   ],
+   "scale": 2,
+   "parallax": 1,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    300,
+    415
+   ],
+   "z": 54,
+   "group": "tube",
+   "tube": 4,
+   "kind": "ember"
+  },
+  "tube_5_glow": {
+   "file": "world/tube_5_glow.png",
+   "layer": "train",
+   "position": [
+    1820,
+    246
+   ],
+   "pivot": [
+    150,
+    200
+   ],
+   "scale": 2,
+   "parallax": 1,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    300,
+    400
+   ],
+   "z": 55,
+   "group": "tube",
+   "tube": 5,
+   "kind": "ice"
+  },
+  "star_streak": {
+   "file": "world/star_streak.png",
+   "layer": "fx",
+   "position": [
+    470,
+    12
+   ],
+   "pivot": [
+    470,
+    12
+   ],
+   "scale": 1,
+   "parallax": 0,
+   "tile": false,
+   "blend": "add",
+   "size": [
+    600,
+    24
+   ],
+   "z": 0,
+   "visible": false
+  },
+  "vignette": {
+   "file": "world/vignette.png",
+   "layer": "fx",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 2,
+   "parallax": 1,
+   "tile": false,
+   "blend": "normal",
+   "size": [
+    960,
+    540
+   ],
+   "z": 10,
+   "screenSpace": true
+  },
+  "grain": {
+   "file": "world/grain.png",
+   "layer": "fx",
+   "position": [
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    0
+   ],
+   "scale": 1,
+   "parallax": 1,
+   "tile": true,
+   "blend": "normal",
+   "size": [
+    256,
+    256
+   ],
+   "z": 11,
+   "screenSpace": true
+  }
+ }
+}
