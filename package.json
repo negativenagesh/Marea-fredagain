@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "analyze": "python3 analysis/analyze.py"
+    "analyze": "${PYTHON:-python3} analysis/analyze.py"
   },
   "dependencies": {
     "pixi.js": "^8.24.0"
