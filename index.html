@@ -17,7 +17,7 @@
     </div>
     <div class="pl-unit pl-transport">
       <label><button id="pl-prev" class="pl-key" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button><small>prev</small></label>
-      <label><button id="pl-play" class="pl-key pl-main" aria-label="Play or pause"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 4l14 8-14 8z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></button><small>play</small></label>
+      <label class="pl-playwrap"><span id="pl-hint" class="pl-hint" role="status">Press play to start the show</span><button id="pl-play" class="pl-key pl-main" aria-label="Play or pause"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 4l14 8-14 8z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></button><small>play</small></label>
       <label><button id="pl-next" class="pl-key" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button><small>next</small></label>
     </div>
     <div class="pl-unit pl-scrub">
@@ -33,12 +33,16 @@
     </div>
     <div class="pl-unit pl-out">
       <div class="pl-lcd pl-num"><b id="pl-bpm">0</b><small>bpm</small></div>
-      <label><div id="pl-vol" class="pl-dial" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><i></i></div><small>vol</small></label>
-      <label><button id="pl-mute" class="pl-key" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 8c2 2 2 6 0 8" fill="none"/></svg></button><small>mute</small></label>
+      <div class="pl-volume">
+        <button id="pl-mute" class="pl-key" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 8c2 2 2 6 0 8" fill="none"/></svg></button>
+        <input id="pl-vol" class="pl-vol" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume" />
+        <small>volume</small>
+      </div>
       <label><button id="pl-full" class="pl-key" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none"/></svg></button><small>full</small></label>
     </div>
   </footer>
   <audio id="audio" src="/media/track.mp3" preload="auto"></audio>
+  <input id="pl-file" type="file" accept="audio/*" hidden />
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
